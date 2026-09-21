@@ -21,18 +21,12 @@ useHeadMataData({
     <div class="a_frame_page-container">
       <div class="a_frame_page-icon_wrapper">
         <div class="a_frame_page-cube">
-          <div
-            class="a_frame_page-cube_face a_frame_page-cube_face-front"
-          ></div>
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-back"></div>
-          <div
-            class="a_frame_page-cube_face a_frame_page-cube_face-right"
-          ></div>
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-left"></div>
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-top"></div>
-          <div
-            class="a_frame_page-cube_face a_frame_page-cube_face-bottom"
-          ></div>
+          <div class="a_frame_page-cube_face a_frame_page-cube_face-front" />
+          <div class="a_frame_page-cube_face a_frame_page-cube_face-back" />
+          <div class="a_frame_page-cube_face a_frame_page-cube_face-right" />
+          <div class="a_frame_page-cube_face a_frame_page-cube_face-left" />
+          <div class="a_frame_page-cube_face a_frame_page-cube_face-top" />
+          <div class="a_frame_page-cube_face a_frame_page-cube_face-bottom" />
         </div>
       </div>
       <h1 class="a_frame_page-title">
@@ -41,7 +35,7 @@ useHeadMataData({
       <p class="a_frame_page-subtitle">
         {{ $t('a_frame_page.under_construction') }}
       </p>
-      <div class="a_frame_page-divider"></div>
+      <div class="a_frame_page-divider" />
 
       <NuxtLink class="a_frame_page-back_btn" :to="$localePath('/')">
         {{ $t('a_frame_page.back_home') }}

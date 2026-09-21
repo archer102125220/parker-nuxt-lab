@@ -18,7 +18,7 @@ export const useAFrameStore = defineStore('a_frame_store', {
     videoTitle: '',
     isAFrameLoading: false,
     aFrameSetting: [],
-    aFrameData: {}
+    vrData: {}
   }),
   actions: {
     findAFramePageSetting(aFrameSetting) {
@@ -108,7 +108,7 @@ export const useAFrameStore = defineStore('a_frame_store', {
       this.aFrameSetting = payload;
     },
     setAFrameData(payload = {}) {
-      this.aFrameData = payload;
+      this.vrData = payload;
     }
   },
   getters: {
