@@ -21,12 +21,12 @@ useHeadMataData({
     <div class="a_frame_page-container">
       <div class="a_frame_page-icon_wrapper">
         <div class="a_frame_page-cube">
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-front" />
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-back" />
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-right" />
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-left" />
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-top" />
-          <div class="a_frame_page-cube_face a_frame_page-cube_face-bottom" />
+          <div class="a_frame_page-cube-face_front" />
+          <div class="a_frame_page-cube-face_back" />
+          <div class="a_frame_page-cube-face_right" />
+          <div class="a_frame_page-cube-face_left" />
+          <div class="a_frame_page-cube-face_top" />
+          <div class="a_frame_page-cube-face_bottom" />
         </div>
       </div>
       <h1 class="a_frame_page-title">
@@ -45,6 +45,45 @@ useHeadMataData({
 </template>
 
 <style scoped lang="scss">
+%face {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(99, 102, 241, 0.8);
+  background: rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.5) inset;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes rotateCube {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+@keyframes gridMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 40px;
+  }
+}
+
 .a_frame_page {
   position: relative;
   display: flex;
@@ -112,32 +151,35 @@ useHeadMataData({
     transform-style: preserve-3d;
     animation: rotateCube 8s linear infinite;
 
-    &_face {
-      position: absolute;
-      width: 60px;
-      height: 60px;
-      border: 2px solid rgba(99, 102, 241, 0.8);
-      background: rgba(99, 102, 241, 0.2);
-      box-shadow: 0 0 15px rgba(99, 102, 241, 0.5) inset;
+    &-face_front {
+      @extend %face;
 
-      &-front {
-        transform: translateZ(30px);
-      }
-      &-back {
-        transform: rotateY(180deg) translateZ(30px);
-      }
-      &-right {
-        transform: rotateY(90deg) translateZ(30px);
-      }
-      &-left {
-        transform: rotateY(-90deg) translateZ(30px);
-      }
-      &-top {
-        transform: rotateX(90deg) translateZ(30px);
-      }
-      &-bottom {
-        transform: rotateX(-90deg) translateZ(30px);
-      }
+      transform: translateZ(30px);
+    }
+    &-face_back {
+      @extend %face;
+
+      transform: rotateY(180deg) translateZ(30px);
+    }
+    &-face_right {
+      @extend %face;
+
+      transform: rotateY(90deg) translateZ(30px);
+    }
+    &-face_left {
+      @extend %face;
+
+      transform: rotateY(-90deg) translateZ(30px);
+    }
+    &-face_top {
+      @extend %face;
+
+      transform: rotateX(90deg) translateZ(30px);
+    }
+    &-face_bottom {
+      @extend %face;
+
+      transform: rotateX(-90deg) translateZ(30px);
     }
   }
 
@@ -189,36 +231,6 @@ useHeadMataData({
       transform: translateY(1px);
       box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
     }
-  }
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-@keyframes rotateCube {
-  0% {
-    transform: rotateX(0deg) rotateY(0deg);
-  }
-  100% {
-    transform: rotateX(360deg) rotateY(360deg);
-  }
-}
-
-@keyframes gridMove {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 0 40px;
   }
 }
 </style>
