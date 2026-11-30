@@ -19,14 +19,14 @@ useHeadMataData({
 <template>
   <div class="a_frame_page">
     <div class="a_frame_page-container">
-      <div class="a_frame_page-icon_wrapper">
-        <div class="a_frame_page-cube">
-          <div class="a_frame_page-cube-face_front" />
-          <div class="a_frame_page-cube-face_back" />
-          <div class="a_frame_page-cube-face_right" />
-          <div class="a_frame_page-cube-face_left" />
-          <div class="a_frame_page-cube-face_top" />
-          <div class="a_frame_page-cube-face_bottom" />
+      <div class="a_frame_page-container-icon_wrapper">
+        <div class="a_frame_page-container-icon_wrapper-cube">
+          <div class="a_frame_page-container-icon_wrapper-cube-face_front" />
+          <div class="a_frame_page-container-icon_wrapper-cube-face_back" />
+          <div class="a_frame_page-container-icon_wrapper-cube-face_right" />
+          <div class="a_frame_page-container-icon_wrapper-cube-face_left" />
+          <div class="a_frame_page-container-icon_wrapper-cube-face_top" />
+          <div class="a_frame_page-container-icon_wrapper-cube-face_bottom" />
         </div>
       </div>
       <h1 class="a_frame_page-title">
@@ -131,55 +131,55 @@ useHeadMataData({
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(16px);
     animation: float 6s ease-in-out infinite;
-  }
 
-  &-icon_wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 120px;
-    height: 120px;
-    margin-bottom: 32px;
-    perspective: 800px;
-  }
+    &-icon_wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 32px;
+      perspective: 800px;
 
-  &-cube {
-    position: relative;
-    width: 60px;
-    height: 60px;
-    transform-style: preserve-3d;
-    animation: rotateCube 8s linear infinite;
+      &-cube {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        transform-style: preserve-3d;
+        animation: rotateCube 8s linear infinite;
 
-    &-face_front {
-      @extend %face;
+        &-face_front {
+          @extend %face;
 
-      transform: translateZ(30px);
-    }
-    &-face_back {
-      @extend %face;
+          transform: translateZ(30px);
+        }
+        &-face_back {
+          @extend %face;
 
-      transform: rotateY(180deg) translateZ(30px);
-    }
-    &-face_right {
-      @extend %face;
+          transform: rotateY(180deg) translateZ(30px);
+        }
+        &-face_right {
+          @extend %face;
 
-      transform: rotateY(90deg) translateZ(30px);
-    }
-    &-face_left {
-      @extend %face;
+          transform: rotateY(90deg) translateZ(30px);
+        }
+        &-face_left {
+          @extend %face;
 
-      transform: rotateY(-90deg) translateZ(30px);
-    }
-    &-face_top {
-      @extend %face;
+          transform: rotateY(-90deg) translateZ(30px);
+        }
+        &-face_top {
+          @extend %face;
 
-      transform: rotateX(90deg) translateZ(30px);
-    }
-    &-face_bottom {
-      @extend %face;
+          transform: rotateX(90deg) translateZ(30px);
+        }
+        &-face_bottom {
+          @extend %face;
 
-      transform: rotateX(-90deg) translateZ(30px);
+          transform: rotateX(-90deg) translateZ(30px);
+        }
+      }
     }
   }
 
@@ -189,6 +189,7 @@ useHeadMataData({
     font-weight: 700;
     letter-spacing: 1px;
     background: linear-gradient(to right, #818cf8, #c084fc);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
