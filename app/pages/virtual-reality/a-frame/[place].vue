@@ -8,7 +8,7 @@ const route = useRoute();
 const linkList = computed(() =>
   (aFrameStore.aFrameData?.[route.params.place]?.link || []).map((link) => ({
     ...link,
-    link: aFrameStore.varPathPrefix + link.route_name
+    link: aFrameStore.aframePathPrefix + link.route_name
   }))
 );
 // const dialogList = computed(

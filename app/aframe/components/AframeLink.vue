@@ -25,10 +25,18 @@ const cssVariable = computed(() => {
 
   return _cssVariable;
 });
+const aframeLink = computed(
+  () =>
+    `linkPath:${props.linkPath};linkQyery:${JSON.stringify(props.linkQyery)}`
+);
+const material = computed(
+  () =>
+    `shader:html;target:${props.htmlTemplateSeletor};transparent:true;ratio:height;fps:1;`
+);
 </script>
 
 <template>
-  <!-- aframe-dialog-triggerb若綁定在 a-entity，會因為 a-plane不會將 a-entity 撐開，導致無法觸擊 a-entity ，若要優化事件邦定需直接綁訂於a-plane上-->
+  <!-- aframe-dialog-trigger 若綁定在 a-entity，會因為 a-plane不會將 a-entity 撐開，導致無法觸擊 a-entity ，若要優化事件邦定需直接綁訂於a-plane上-->
   <a-entity v-bind="$attrs" class="aframe_link" :style="cssVariable">
     <slot
       template-class="aframe_link-template"
@@ -40,9 +48,7 @@ const cssVariable = computed(() => {
     <a-plane
       v-if="src"
       :src="src"
-      :aframe-link="`linkPath:${linkPath};linkQyery:${JSON.stringify(
-        linkQyery
-      )}`"
+      :aframe-link="aframeLink"
       data-raycastable=""
     />
     <template v-else>
@@ -54,9 +60,7 @@ const cssVariable = computed(() => {
         :rotation="iconRotation"
         :position="iconPosition"
         :scale="iconScale"
-        :aframe-link="`linkPath:${linkPath};linkQyery:${JSON.stringify(
-          linkQyery
-        )}`"
+        :aframe-link="aframeLink"
         data-raycastable=""
       />
       <a-plane
@@ -64,10 +68,8 @@ const cssVariable = computed(() => {
         :position="titlePosition"
         :rotation="titleRotation"
         :scale="titleScale"
-        :material="`shader:html;target:${htmlTemplateSeletor};transparent:true;ratio:height;fps:1;`"
-        :aframe-link="`linkPath:${linkPath};linkQyery:${JSON.stringify(
-          linkQyery
-        )}`"
+        :material="material"
+        :aframe-link="aframeLink"
         data-raycastable=""
       />
     </template>

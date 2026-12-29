@@ -27,7 +27,7 @@ const cssVariable = computed(() => {
 </script>
 
 <template>
-  <!-- aframe-dialog-trigger若綁定在 a-entity，會因為 a-plane不會將 a-entity 撐開，導致無法觸擊 a-entity ，若要優化事件邦定需直接綁訂於a-plane上-->
+  <!-- aframe-dialog-trigger 若綁定在 a-entity，會因為 a-plane不會將 a-entity 撐開，導致無法觸擊 a-entity ，若要優化事件邦定需直接綁訂於a-plane上-->
   <a-entity v-bind="$attrs" class="aframe_dialog_trigger" :style="cssVariable">
     <slot
       template-class="aframe_dialog_trigger-template"

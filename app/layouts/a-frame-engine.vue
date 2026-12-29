@@ -346,6 +346,7 @@ onUnmounted(() => {
     name="immersive"
     :style="cssVariable"
   >
+    <AFrameSkyAssets />
     <LoadingBar height="5" :loading="aFrameStore.isAFrameLoading" />
     <AframeContent
       @before-aframe-load="beforeAframeLoad"

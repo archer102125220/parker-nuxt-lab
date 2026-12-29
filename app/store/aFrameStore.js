@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 
-const VAR_PATH_PREFIX = '/virtual-reality/a-frame/';
+const AFRAME_PATH_PREFIX = '/virtual-reality/a-frame/';
 
 export const useAFrameStore = defineStore('a_frame_store', {
   state: () => ({
@@ -25,11 +25,11 @@ export const useAFrameStore = defineStore('a_frame_store', {
   actions: {
     findAFramePageSetting(aFrameSetting) {
       const route = useRoute();
-      // if (route.href === VAR_PATH_PREFIX + '/matsu-map') {
+      // if (route.href === AFRAME_PATH_PREFIX + '/matsu-map') {
       //   return {
       //     // title: "探索馬祖(Explore Matsu)",
       //     title: '360vr_item_title',
-      //     route_name: VAR_PATH_PREFIX + '/matsu-map',
+      //     route_name: AFRAME_PATH_PREFIX + '/matsu-map',
       //     zh_title: 'a-frame 測試頁',
       //     en_title: 'a-frame test page'
       //   };
@@ -40,16 +40,16 @@ export const useAFrameStore = defineStore('a_frame_store', {
 
       const _vrPageSetting =
         _aFrameSetting.find((_path) => {
-          const linkPath = VAR_PATH_PREFIX + _path.route_name;
+          const linkPath = AFRAME_PATH_PREFIX + _path.route_name;
           return (
             linkPath === route.href ||
             (_vrPageSettingSubList = (_path?.list || []).find((subPath) => {
-              const subLinkPath = VAR_PATH_PREFIX + subPath.route_name;
+              const subLinkPath = AFRAME_PATH_PREFIX + subPath.route_name;
               return (
                 subLinkPath === route.href ||
                 (__vrPageSettingSubList = (subPath?.sub_list || []).find(
                   (_subPath) =>
-                    VAR_PATH_PREFIX + _subPath.route_name === route.href
+                    AFRAME_PATH_PREFIX + _subPath.route_name === route.href
                 ))
               );
             }))
@@ -118,8 +118,8 @@ export const useAFrameStore = defineStore('a_frame_store', {
     aFramePageSetting() {
       return this.findAFramePageSetting(this.aFrameSetting);
     },
-    varPathPrefix() {
-      return VAR_PATH_PREFIX;
+    aframePathPrefix() {
+      return AFRAME_PATH_PREFIX;
     }
   }
 });

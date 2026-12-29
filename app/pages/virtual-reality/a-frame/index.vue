@@ -18,6 +18,7 @@ useHeadMataData({
 
 <template>
   <div class="a_frame_page">
+    <AFrameSkyAssets />
     <div class="a_frame_page-container">
       <div class="a_frame_page-container-icon_wrapper">
         <div class="a_frame_page-container-icon_wrapper-cube">
