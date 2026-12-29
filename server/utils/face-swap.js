@@ -61,7 +61,7 @@ export async function loadModels() {
   // Determine models path based on environment
   let modelsPath;
 
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === 'production' || import.meta?.dev === false) {
     // Production: models are in .output/public/ai_models after build
     modelsPath = join(process.cwd(), 'public/ai_models');
   } else {

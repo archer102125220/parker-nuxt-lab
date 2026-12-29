@@ -174,13 +174,16 @@ export default defineEventHandler(async (event) => {
 
   const f2l = new Fido2Lib({
     timeout: 60000,
-    rpId: process.env.NODE_ENV === 'development' ? 'localhost' : 'parker-nuxt-lab.vercel.app',
+    rpId:
+      process.env.NODE_ENV === 'development' || import.meta.dev
+        ? 'localhost'
+        : 'parker-nuxt-lab.vercel.app',
     rpName: 'Nuxt Lab',
     // rpIcon: "https://example.com/logo.png",
     challengeSize: 128,
     attestation: 'direct',
     cryptoParams: [-7, -257],
-    authenticatorRequireResidentKey: true,
+    authenticatorRequireResidentKey: true
     // authenticatorAttachment: "platform",
     // authenticatorRequireResidentKey: false,
     // authenticatorUserVerification: "required"
@@ -192,7 +195,10 @@ export default defineEventHandler(async (event) => {
     const publicKeyCredentialCreationOptions = await f2l.assertionOptions();
     output = {
       ...publicKeyCredentialCreationOptions,
-      challenge: base64Js.fromUint8Array(publicKeyCredentialCreationOptions.challenge, true),
+      challenge: base64Js.fromUint8Array(
+        publicKeyCredentialCreationOptions.challenge,
+        true
+      )
     };
   } else {
     // let publicKeyCredentialCreationOptions = {};
@@ -218,7 +224,10 @@ export default defineEventHandler(async (event) => {
     const publicKeyCredentialCreationOptions = await f2l.attestationOptions();
     output = {
       ...publicKeyCredentialCreationOptions,
-      challenge: base64Js.fromUint8Array(publicKeyCredentialCreationOptions.challenge, true),
+      challenge: base64Js.fromUint8Array(
+        publicKeyCredentialCreationOptions.challenge,
+        true
+      ),
       user: {
         id: query.userId,
         name: query.userName,
@@ -226,7 +235,6 @@ export default defineEventHandler(async (event) => {
       }
     };
   }
-
 
   return output;
 });

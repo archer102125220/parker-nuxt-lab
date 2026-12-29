@@ -3,7 +3,7 @@ export function useAframe({
   beforeAframeLoad,
   getAframe,
   afterAframeLoad,
-  isMounted = true,
+  isMounted = true
 } = {}) {
   const aframe = useState('__aframe', () => ({ init: null, api: null }));
   onMounted(async () => {
@@ -14,7 +14,10 @@ export function useAframe({
   });
   async function aframeInit() {
     try {
-      if (window.AFRAME !== undefined && process.env.IS_DEV) {
+      if (
+        window.AFRAME !== undefined &&
+        (process.env.IS_DEV || import.meta.env.IS_DEV)
+      ) {
         console.log('%cAFrame has been loaded.', 'color: #ef9b00;');
       }
 
@@ -31,7 +34,7 @@ export function useAframe({
         import('aframe-environment-component'),
         import('aframe-extras'),
         import('aframe-text-geometry-component'),
-        import('aframe-html-shader'),
+        import('aframe-html-shader')
       ]);
 
       if (typeof getAframe === 'function') {
@@ -61,7 +64,7 @@ export function useAframe({
   function handleModule() {
     // aframe-html-shader所使用的 three.js版本過舊，需做以下處理
     window.THREE.Math = {
-      nearestPowerOfTwo: window.THREE.MathUtils.floorPowerOfTwo,
+      nearestPowerOfTwo: window.THREE.MathUtils.floorPowerOfTwo
     };
     Object.keys(window.THREE.MathUtils).forEach((key) => {
       window.THREE.Math[key] = window.THREE.MathUtils[key];
@@ -77,7 +80,7 @@ export function useAframe({
           width: 1,
           height: 1,
           widthSegments: 1,
-          heightSegments: 1,
+          heightSegments: 1
         };
       }
     };
@@ -112,7 +115,7 @@ export function useAframe({
         );
         this.touchStart = {
           x: evt.touches[0].pageX,
-          y: evt.touches[0].pageY,
+          y: evt.touches[0].pageY
         };
       };
     // 反轉拖動方向

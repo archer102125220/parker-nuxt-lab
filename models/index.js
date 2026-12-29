@@ -14,7 +14,11 @@ const config = databaseConfig[env] || {};
 
 let _sequelize = null;
 if (config.use_env_variable) {
-  _sequelize = new _Sequelize(process.env[config.use_env_variable], config);
+  _sequelize = new _Sequelize(
+    process?.env?.[config.use_env_variable] ||
+      import.meta?.env?.[config.use_env_variable],
+    config
+  );
 } else {
   _sequelize = new _Sequelize(
     config.database,
