@@ -35,19 +35,19 @@ export const useAFrameStore = defineStore('a_frame_store', {
       //   };
       // }
       const _aFrameSetting = aFrameSetting || this.aFrameSetting || [];
-      let _vrPageSettingSubList;
-      let __vrPageSettingSubList;
+      let _aFramePageSettingSubList;
+      let __aFramePageSettingSubList;
 
-      const _vrPageSetting =
+      const _aFramePageSetting =
         _aFrameSetting.find((_path) => {
           const linkPath = AFRAME_PATH_PREFIX + _path.route_name;
           return (
             linkPath === route.href ||
-            (_vrPageSettingSubList = (_path?.list || []).find((subPath) => {
+            (_aFramePageSettingSubList = (_path?.list || []).find((subPath) => {
               const subLinkPath = AFRAME_PATH_PREFIX + subPath.route_name;
               return (
                 subLinkPath === route.href ||
-                (__vrPageSettingSubList = (subPath?.sub_list || []).find(
+                (__aFramePageSettingSubList = (subPath?.sub_list || []).find(
                   (_subPath) =>
                     AFRAME_PATH_PREFIX + _subPath.route_name === route.href
                 ))
@@ -55,7 +55,11 @@ export const useAFrameStore = defineStore('a_frame_store', {
             }))
           );
         }) || {};
-      return __vrPageSettingSubList || _vrPageSettingSubList || _vrPageSetting;
+      return (
+        __aFramePageSettingSubList ||
+        _aFramePageSettingSubList ||
+        _aFramePageSetting
+      );
     },
 
     setAframeLoad(payload = false) {
