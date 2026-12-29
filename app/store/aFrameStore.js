@@ -25,15 +25,15 @@ export const useAFrameStore = defineStore('a_frame_store', {
   actions: {
     findAFramePageSetting(aFrameSetting) {
       const route = useRoute();
-      if (route.href === '/360vr/matsu-map') {
-        return {
-          // title: "探索馬祖(Explore Matsu)",
-          title: '360vr_item_title',
-          route_name: '/360vr/matsu-map',
-          zh_title: 'a-frame 測試頁',
-          en_title: 'a-frame test page'
-        };
-      }
+      // if (route.href === VAR_PATH_PREFIX + '/matsu-map') {
+      //   return {
+      //     // title: "探索馬祖(Explore Matsu)",
+      //     title: '360vr_item_title',
+      //     route_name: VAR_PATH_PREFIX + '/matsu-map',
+      //     zh_title: 'a-frame 測試頁',
+      //     en_title: 'a-frame test page'
+      //   };
+      // }
       const _aFrameSetting = aFrameSetting || this.aFrameSetting || [];
       let _vrPageSettingSubList;
       let __vrPageSettingSubList;
