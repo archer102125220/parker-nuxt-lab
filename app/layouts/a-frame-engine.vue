@@ -113,7 +113,7 @@ const skyVideo = computed(() => {
   return '';
 });
 const fixedVideo = computed(
-  () => aFrameStore.vrData?.[paramsPlace.value]?.fixedVideo || []
+  () => aFrameStore.aFrameData?.[paramsPlace.value]?.fixedVideo || []
 );
 // const illustrateList = computed(() => [
 //   [

@@ -6,24 +6,24 @@ const route = useRoute();
 
 // const paramsPlace = computed(() => route.params.place);
 const linkList = computed(() =>
-  (aFrameStore.vrData?.[route.params.place]?.link || []).map((link) => ({
+  (aFrameStore.aFrameData?.[route.params.place]?.link || []).map((link) => ({
     ...link,
-    link: '/vr-engine/' + link.route_name
+    link: aFrameStore.varPathPrefix + link.route_name
   }))
 );
 // const dialogList = computed(
-//   () => aFrameStore.vrData?.[route.params.place]?.dialog || []
+//   () => aFrameStore.aFrameData?.[route.params.place]?.dialog || []
 // );
 // const slideList = computed(
-//   () => aFrameStore.vrData?.[route.params.place]?.slide || []
+//   () => aFrameStore.aFrameData?.[route.params.place]?.slide || []
 // );
 const videoList = computed(
-  () => aFrameStore.vrData?.[route.params.place]?.video || []
+  () => aFrameStore.aFrameData?.[route.params.place]?.video || []
 );
 // const dialogVideoList = computed(
-//   () => aFrameStore.vrData?.[route.params.place]?.dialogVideo || []
+//   () => aFrameStore.aFrameData?.[route.params.place]?.dialogVideo || []
 // );
-useHead({
+useHeadMataData({
   title: aFrameStore.vrPageSetting.title
 });
 </script>

@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia';
 
+const VAR_PATH_PREFIX = '/virtual-reality/a-frame/';
+
 export const useAFrameStore = defineStore('a_frame_store', {
   state: () => ({
     aframeLoad: false,
@@ -18,7 +20,7 @@ export const useAFrameStore = defineStore('a_frame_store', {
     videoTitle: '',
     isAFrameLoading: false,
     aFrameSetting: [],
-    vrData: {}
+    aFrameData: {}
   }),
   actions: {
     findAFramePageSetting(aFrameSetting) {
@@ -35,18 +37,19 @@ export const useAFrameStore = defineStore('a_frame_store', {
       const _aFrameSetting = aFrameSetting || this.aFrameSetting || [];
       let _vrPageSettingSubList;
       let __vrPageSettingSubList;
+
       const _vrPageSetting =
         _aFrameSetting.find((_path) => {
-          const linkPath = '/a_frame-engine/' + _path.route_name;
+          const linkPath = VAR_PATH_PREFIX + _path.route_name;
           return (
             linkPath === route.href ||
             (_vrPageSettingSubList = (_path?.list || []).find((subPath) => {
-              const subLinkPath = '/a_frame-engine/' + subPath.route_name;
+              const subLinkPath = VAR_PATH_PREFIX + subPath.route_name;
               return (
                 subLinkPath === route.href ||
                 (__vrPageSettingSubList = (subPath?.sub_list || []).find(
                   (_subPath) =>
-                    '/a_frame-engine/' + _subPath.route_name === route.href
+                    VAR_PATH_PREFIX + _subPath.route_name === route.href
                 ))
               );
             }))
@@ -108,12 +111,15 @@ export const useAFrameStore = defineStore('a_frame_store', {
       this.aFrameSetting = payload;
     },
     setAFrameData(payload = {}) {
-      this.vrData = payload;
+      this.aFrameData = payload;
     }
   },
   getters: {
     aFramePageSetting() {
       return this.findAFramePageSetting(this.aFrameSetting);
+    },
+    varPathPrefix() {
+      return VAR_PATH_PREFIX;
     }
   }
 });
