@@ -1451,9 +1451,8 @@ export const zhTw = {
   },
   a_frame_page: {
     title: 'Virtual Reality Lab',
-    description: '使用 A-Frame 的虛擬實境實驗室頁面建置中。',
-    under_construction: 'A-Frame 頁面建置中',
-    back_home: '返回首頁'
+    description: '使用 A-Frame 的虛擬實境實驗室頁面逐步完善中。',
+    under_construction: 'A-Frame 頁面逐步完善中'
   },
   krpano_demo_page: {
     hero: {

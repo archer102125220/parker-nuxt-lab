@@ -38,10 +38,6 @@ useHeadMataData({
       </p>
       <div class="a_frame_page-divider" />
 
-      <NuxtLink class="a_frame_page-back_btn" :to="$localePath('/')">
-        {{ $t('a_frame_page.back_home') }}
-      </NuxtLink>
-
       <NuxtLink
         class="a_frame_page-link_btn"
         :to="$localePath('/virtual-reality/a-frame/aurora')"
@@ -242,12 +238,8 @@ useHeadMataData({
     border-radius: 2px;
   }
 
-  &-back_btn {
-    @extend %btn;
-  }
   &-link_btn {
     @extend %btn;
-    margin-top: 16px;
   }
 }
 </style>

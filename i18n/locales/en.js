@@ -1520,8 +1520,7 @@ export const en = {
     title: 'Virtual Reality Lab',
     description:
       'Virtual Reality lab experiments using A-Frame are currently under construction.',
-    under_construction: 'A-Frame Page Under Construction',
-    back_home: 'Back to Home'
+    under_construction: 'A-Frame Page Under Construction'
   },
   krpano_demo_page: {
     hero: {
