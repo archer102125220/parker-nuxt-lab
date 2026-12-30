@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
   }
 
   :deep(.v-btn__content) {
-    --v-btn-size: auto;
+    --v-btn-height: auto;
   }
 
   &-btn {
