@@ -211,6 +211,9 @@ const CONTENT_SECURITY_POLICY = {
     'https://cdn.jsdelivr.net/npm/@univerjs/',
     'https://cdn.jsdelivr.net/npm/@univerjs-pro/',
 
+    // a-frame debug 工具
+    'https://unpkg.com/aframe-inspector@1.7.x/',
+
     'http://localhost:9980',
     'https://localhost:9980'
   ],
@@ -280,6 +283,9 @@ const CONTENT_SECURITY_POLICY = {
     'https://cdn.jsdelivr.net/npm/echarts/',
     'https://cdn.jsdelivr.net/npm/@univerjs/',
     'https://cdn.jsdelivr.net/npm/@univerjs-pro/',
+
+    // a-frame debug 工具
+    'https://unpkg.com/aframe-inspector@1.7.x/',
 
     'http://localhost:9980',
     'https://localhost:9980'

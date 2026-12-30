@@ -489,7 +489,7 @@ onUnmounted(() => {
             </NuxtLink>
           </v-btn>
           <v-btn class="a_frame_engine-btn_block-btn">
-            <NuxtLink :to="aFrameStore.aframePathPrefix + '/map'">
+            <NuxtLink :to="aFrameStore.aframePathPrefix + 'map'">
               <img
                 src="/a-frame/img/icons/map-icon.svg"
                 class="a_frame_engine-btn_block-btn-icon"
