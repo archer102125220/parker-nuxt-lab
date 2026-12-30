@@ -34,31 +34,31 @@ export const useAFrameStore = defineStore('a_frame_store', {
       //     en_title: 'a-frame test page'
       //   };
       // }
-      const _aFrameSetting = aFrameSetting || this.aFrameSetting || [];
-      let _aFramePageSettingSubList;
-      let __aFramePageSettingSubList;
+      const safeAFrameSetting = aFrameSetting || this.aFrameSetting || [];
+      let aFramePageSettingSubList;
+      let aFramePageSettingSubSubList;
 
-      const _aFramePageSetting =
-        _aFrameSetting.find((_path) => {
-          const linkPath = AFRAME_PATH_PREFIX + _path.route_name;
+      const resolveAFrameSetting =
+        safeAFrameSetting.find((path) => {
+          const linkPath = AFRAME_PATH_PREFIX + path.route_name;
           return (
             linkPath === route.href ||
-            (_aFramePageSettingSubList = (_path?.list || []).find((subPath) => {
+            (aFramePageSettingSubList = (path?.list || []).find((subPath) => {
               const subLinkPath = AFRAME_PATH_PREFIX + subPath.route_name;
               return (
                 subLinkPath === route.href ||
-                (__aFramePageSettingSubList = (subPath?.sub_list || []).find(
-                  (_subPath) =>
-                    AFRAME_PATH_PREFIX + _subPath.route_name === route.href
+                (aFramePageSettingSubSubList = (subPath?.sub_list || []).find(
+                  (subSubPath) =>
+                    AFRAME_PATH_PREFIX + subSubPath.route_name === route.href
                 ))
               );
             }))
           );
         }) || {};
       return (
-        __aFramePageSettingSubList ||
-        _aFramePageSettingSubList ||
-        _aFramePageSetting
+        aFramePageSettingSubSubList ||
+        aFramePageSettingSubList ||
+        resolveAFrameSetting
       );
     },
 
