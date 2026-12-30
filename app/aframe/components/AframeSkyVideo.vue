@@ -1,7 +1,3 @@
-<script>
-import { useAFrameStore } from '@app/store/aFrameStore';
-import { useSystemStore } from '@app/store/system';
-</script>
 <script setup>
 const props = defineProps({
   videoId: { type: String, default: null },

@@ -1,7 +1,4 @@
 <script setup>
-import { useSystemStore } from '@/store/system';
-import { useAFrameStore } from '@app/store/aFrameStore';
-
 const props = defineProps({
   menuTrigger: { type: Boolean, default: false },
   goBack: { type: Object, default: () => ({ link: '', label: '', icon: '' }) },

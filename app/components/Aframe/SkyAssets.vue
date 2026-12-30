@@ -1,6 +1,4 @@
 <script setup>
-import { useAFrameStore } from '@app/store/aFrameStore';
-
 const aFrameStore = useAFrameStore();
 
 onMounted(async () => {

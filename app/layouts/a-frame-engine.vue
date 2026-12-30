@@ -1,7 +1,4 @@
 <script setup>
-import { useAFrameStore } from '@app/store/aFrameStore';
-import { useSystemStore } from '@app/store/system';
-
 const { t } = useI18n();
 useHead({
   titleTemplate: (titleChunk) => {

@@ -1,7 +1,4 @@
 <script setup>
-import { useSystemStore } from '@/store/system';
-import { useAFrameStore } from '@app/store/aFrameStore';
-
 const props = defineProps({
   open: { type: Boolean, default: false }
 });

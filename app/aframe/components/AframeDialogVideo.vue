@@ -1,6 +1,3 @@
-<script>
-import { useAFrameStore } from '@app/store/aFrameStore';
-</script>
 <script setup>
 const aFrameStore = useAFrameStore();
 const props = defineProps({
