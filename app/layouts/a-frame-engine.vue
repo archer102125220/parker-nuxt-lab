@@ -470,21 +470,31 @@ onUnmounted(() => {
           src="#beihai_tunnel_video"
           video-control="loop:true; control:false;"
         /> -->
+
         <div ref="btnBlockDom" class="a_frame_engine-btn_block">
-          <v-btn class="a_frame_engine-btn_block-btn">
+          <v-btn class="a_frame_engine-btn_block-btn" @click="$router.go(-2)">
+            <img
+              src="/a-frame/img/icons/over_a_frame-icon.svg"
+              class="a_frame_engine-btn_block-btn-icon"
+              :alt="$t('a_frame_engine.end_vr')"
+            />
+            <div class="a_frame_engine-btn_block-btn-label">
+              {{ $t('a_frame_engine.end_vr') }}
+            </div>
+          </v-btn>
+          <!-- <v-btn class="a_frame_engine-btn_block-btn">
             <NuxtLink :to="aFrameStore.aframePathPrefix">
               <img
                 src="/a-frame/img/icons/over_a_frame-icon.svg"
                 class="a_frame_engine-btn_block-btn-icon"
-                :alt="$t('a_frame_engine.end_vr')"
+                alt="結束 VR"
               />
               <div class="a_frame_engine-btn_block-btn-label">
-                {{ $t('a_frame_engine.end_vr') }}
-                <!-- <p>結束VR</p>
-                <p>End</p> -->
+                <p>結束VR</p>
+                <p>End</p>
               </div>
             </NuxtLink>
-          </v-btn>
+          </v-btn> -->
 
           <!-- <v-btn class="a_frame_engine-btn_block-btn">
             <NuxtLink :to="aFrameStore.aframePathPrefix + 'map'">
