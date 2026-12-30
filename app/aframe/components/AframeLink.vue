@@ -1,4 +1,8 @@
+<script>
+import { useAFrameStore } from '@app/store/aFrameStore';
+</script>
 <script setup>
+const aFrameStore = useAFrameStore();
 const props = defineProps({
   src: { type: String, default: null },
   htmlTemplateSeletor: { type: String, default: '' },
@@ -75,7 +79,7 @@ const material = computed(
     </template>
 
     <ClientOnly>
-      <Teleport to="#a_frame_engine_layout_assets">
+      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
         <img id="down-icon" src="/a-frame/img/icons/down.svg" />
         <img id="up-icon" src="/a-frame/img/icons/up.svg" />
       </Teleport>

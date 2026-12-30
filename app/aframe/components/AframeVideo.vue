@@ -1,4 +1,8 @@
+<script>
+import { useAFrameStore } from '@app/store/aFrameStore';
+</script>
 <script setup>
+const aFrameStore = useAFrameStore();
 const props = defineProps({
   videoId: { type: String, default: null },
   videoSrc: { type: String, default: null },
@@ -158,7 +162,7 @@ const stateTitleScale = computed(() => {
       :video-control="`autoplay: ${autoplay};loop: ${loop};playBtnId: ${playBtnId};btnControlOnly: ${btnControlOnly};`"
     />
     <ClientOnly>
-      <Teleport to="#a_frame_engine_layout_assets">
+      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
         <img
           id="video_play-icon"
           src="/a-frame/img/icons/video_play-button.svg"

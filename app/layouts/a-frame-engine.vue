@@ -1,6 +1,4 @@
 <script setup>
-import { useI18n } from 'vue-i18n';
-
 import { useAFrameStore } from '@app/store/aFrameStore';
 import { useSystemStore } from '@app/store/system';
 
@@ -28,7 +26,7 @@ const cssVariable = computed(() => {
   const windowInnerHeight = systemStore.windowInnerHeight;
   const _cssVariable = {
     '--btn_block_width': btnBlockWidth.value,
-    '--btn_block_bottom': '40px'
+    '--btn_block_bottom': '60px'
   };
 
   if (windowInnerHeight <= RWD_HEIGHT) {
@@ -81,6 +79,8 @@ const paramsPlace = computed(() => route.params.place);
 
 // const skyImg = computed(() => `#sky-${aFrameStore.aFramePageSetting?.name}`);
 const skyImg = computed(() => {
+  console.log(aFrameStore.aFramePageSetting);
+  console.log(`#sky-${aFrameStore.aFramePageSetting?.name}`);
   try {
     if (
       document.querySelector(
@@ -352,8 +352,8 @@ onUnmounted(() => {
       @before-aframe-load="beforeAframeLoad"
       @after-aframe-load="afterAframeLoad"
     >
-      <a-scene id="a_frame_engine-scene" vr-mode-ui="enterVRButton: #vrButton;">
-        <a-assets id="a_frame_engine_layout_assets">
+      <a-scene id="a_frame_engine-scene" xr-mode-ui="enterVRButton: #vrButton;">
+        <a-assets :id="aFrameStore.aframeAssetElementId">
           <slot name="assets" />
 
           <template v-for="(_aFrameSetting, index) in aFrameSettingList">
@@ -488,7 +488,8 @@ onUnmounted(() => {
               </div>
             </NuxtLink>
           </v-btn>
-          <v-btn class="a_frame_engine-btn_block-btn">
+
+          <!-- <v-btn class="a_frame_engine-btn_block-btn">
             <NuxtLink :to="aFrameStore.aframePathPrefix + 'map'">
               <img
                 src="/a-frame/img/icons/map-icon.svg"
@@ -497,11 +498,23 @@ onUnmounted(() => {
               />
               <div class="a_frame_engine-btn_block-btn-label">
                 {{ $t('a_frame_engine_1') }}
-                <!-- <p>地圖</p>
-                <p>Map</p> -->
               </div>
             </NuxtLink>
-          </v-btn>
+          </v-btn> -->
+          <!-- <v-btn class="a_frame_engine-btn_block-btn">
+            <NuxtLink :to="aFrameStore.aframePathPrefix + 'map'">
+              <img
+                src="/a-frame/img/icons/map-icon.svg"
+                class="a_frame_engine-btn_block-btn-icon"
+                alt="地圖(Map)"
+              />
+              <div class="a_frame_engine-btn_block-btn-label">
+                <p>地圖</p>
+                <p>Map</p>
+              </div>
+            </NuxtLink>
+          </v-btn> -->
+
           <v-btn id="vrButton" class="a_frame_engine-btn_block-btn">
             <img
               src="/a-frame/img/icons/vr_mode-icon.svg"
@@ -512,19 +525,6 @@ onUnmounted(() => {
               {{ $t('a_frame_engine_2') }}
               <!-- <p>VR模式</p>
               <p>VR Mode</p> -->
-            </div>
-          </v-btn>
-          <v-btn class="a_frame_engine-btn_block-btn">
-            <!-- @click="illustrateDialog = true" -->
-            <img
-              src="/a-frame/img/icons/illustrate-icon.svg"
-              class="a_frame_engine-btn_block-btn-icon"
-              alt="說明(Instructions)"
-            />
-            <div class="a_frame_engine-btn_block-btn-label">
-              {{ $t('a_frame_engine_3') }}
-              <!-- <p>說明</p>
-              <p>Instructions</p> -->
             </div>
           </v-btn>
           <v-btn
@@ -733,10 +733,16 @@ onUnmounted(() => {
       margin: 0 !important;
       background-color: #fff0;
       transition: all 0.14s;
+
       &.v-btn {
         --v-btn-bg-color: #fff0 !important;
         --el-border: 0 !important;
+
+        &.v-btn--density-default {
+          height: auto;
+        }
       }
+
       a {
         text-decoration: none;
         display: flex;

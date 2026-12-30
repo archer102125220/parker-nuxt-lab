@@ -158,7 +158,7 @@ const statePauseIconScale = computed(() => {
       data-raycastable=""
     />
     <ClientOnly>
-      <Teleport to="#a_frame_engine_layout_assets">
+      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
         <img
           id="sky_video-play_icon"
           src="/a-frame/img/icons/video_play-button.svg"

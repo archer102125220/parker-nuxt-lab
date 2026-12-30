@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 
 const AFRAME_PATH_PREFIX = '/virtual-reality/a-frame/';
+const AFRAME_ASSET_ELEMENT_ID = 'a_frame_assets';
 
 export const useAFrameStore = defineStore('a_frame_store', {
   state: () => ({
@@ -25,7 +26,7 @@ export const useAFrameStore = defineStore('a_frame_store', {
   actions: {
     findAFramePageSetting(aFrameSetting) {
       const route = useRoute();
-      // if (route.href === AFRAME_PATH_PREFIX + '/matsu-map') {
+      // if (route.path === AFRAME_PATH_PREFIX + '/matsu-map') {
       //   return {
       //     // title: "探索馬祖(Explore Matsu)",
       //     title: 'aframe_item_title',
@@ -38,23 +39,26 @@ export const useAFrameStore = defineStore('a_frame_store', {
       let aFramePageSettingSubList;
       let aFramePageSettingSubSubList;
 
+      console.log({ route, safeAFrameSetting });
+
       const resolveAFrameSetting =
         safeAFrameSetting.find((path) => {
           const linkPath = AFRAME_PATH_PREFIX + path.route_name;
           return (
-            linkPath === route.href ||
+            linkPath === route.path ||
             (aFramePageSettingSubList = (path?.list || []).find((subPath) => {
               const subLinkPath = AFRAME_PATH_PREFIX + subPath.route_name;
               return (
-                subLinkPath === route.href ||
+                subLinkPath === route.path ||
                 (aFramePageSettingSubSubList = (subPath?.sub_list || []).find(
                   (subSubPath) =>
-                    AFRAME_PATH_PREFIX + subSubPath.route_name === route.href
+                    AFRAME_PATH_PREFIX + subSubPath.route_name === route.path
                 ))
               );
             }))
           );
         }) || {};
+      console.log({ resolveAFrameSetting });
       return (
         aFramePageSettingSubSubList ||
         aFramePageSettingSubList ||
@@ -124,6 +128,9 @@ export const useAFrameStore = defineStore('a_frame_store', {
     },
     aframePathPrefix() {
       return AFRAME_PATH_PREFIX;
+    },
+    aframeAssetElementId() {
+      return AFRAME_ASSET_ELEMENT_ID;
     }
   }
 });
