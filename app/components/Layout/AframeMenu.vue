@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
       <div class="aFrame_layout_menu-title-text">
         <!-- <p>360°VR 線上玩</p>
         <p>(360 Virtual Tours)</p> -->
-        <p>{{ $t('vr_menu_1') }}</p>
+        <p>{{ $t('a_frame_engine.menu.title') }}</p>
       </div>
       <div class="aFrame_layout_menu-title-input">
         <div class="aFrame_layout_menu-title-input-i18n_block">
@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
           class="aFrame_layout_menu-title-input-close_menu"
           text
           circle
-          aria-label="close-menu"
+          :aria-label="$t('a_frame_engine.menu.close_menu')"
           @click="handleCloseMenu"
         >
           <NuxtImg

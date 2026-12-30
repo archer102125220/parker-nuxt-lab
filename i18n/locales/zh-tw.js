@@ -1452,7 +1452,20 @@ export const zhTw = {
   a_frame_page: {
     title: 'Virtual Reality Lab',
     description: '使用 A-Frame 的虛擬實境實驗室頁面逐步完善中。',
-    under_construction: 'A-Frame 頁面逐步完善中'
+    under_construction: 'A-Frame 頁面逐步完善中',
+    enter_scene: '進入場景'
+  },
+  a_frame_engine: {
+    title: 'A-Frame 虛擬實境',
+    end_vr: '結束 VR',
+    vr_mode: 'VR 模式',
+    header: {
+      map_index: '地圖索引'
+    },
+    menu: {
+      title: '360° VR 線上玩',
+      close_menu: '關閉選單'
+    }
   },
   krpano_demo_page: {
     hero: {

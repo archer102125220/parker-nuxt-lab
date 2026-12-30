@@ -91,17 +91,19 @@ defineExpose({ el });
           class="aFrame_layout_header-back_btn-icon"
           fit="contain"
           quality="100"
-          alt="結束VR(End)"
+          :alt="goBack?.label || $t('a_frame_engine.end_vr')"
           :src="goBack?.icon || '/360vr/back-icon.svg'"
         />
         <span class="aFrame_layout_header-back_btn-label">
           <!-- {{ goBack?.label || "結束VR(End)" }} -->
-          {{ goBack?.label || $t('vr_header_1_1') }}
+          {{ goBack?.label || $t('a_frame_engine.end_vr') }}
         </span>
       </el-button>
     </NuxtLink>
 
-    <h1 class="aFrame_layout_header-title">{{ $t(title) }}</h1>
+    <h1 class="aFrame_layout_header-title">
+      {{ title !== '' ? $t(title) : '' }}
+    </h1>
 
     <el-button
       text
@@ -113,7 +115,7 @@ defineExpose({ el });
       <span class="aFrame_layout_header-menu_trigger-label">
         <!-- {{ $t("vr_header_2") }} -->
         <!-- 地圖索引(Map Index) -->
-        {{ $t('vr_header_2') }}
+        {{ $t('a_frame_engine.header.map_index') }}
       </span>
       <!-- <NuxtImg
         class="aFrame_layout_header-menu_trigger-icon"
@@ -125,7 +127,7 @@ defineExpose({ el });
       <NuxtImg
         class="aFrame_layout_header-menu_trigger-icon"
         src="/360vr/menu-icon.svg"
-        :alt="$t('vr_header_2')"
+        :alt="$t('a_frame_engine.header.map_index')"
         fit="contain"
         quality="100"
       />

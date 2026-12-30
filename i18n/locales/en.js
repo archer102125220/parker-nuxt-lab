@@ -1519,8 +1519,21 @@ export const en = {
   a_frame_page: {
     title: 'Virtual Reality Lab',
     description:
-      'Virtual Reality lab experiments using A-Frame are currently under construction.',
-    under_construction: 'A-Frame Page Under Construction'
+      'The Virtual Reality Lab page using A-Frame is gradually being improved.',
+    under_construction: 'A-Frame Page Gradually Being Improved',
+    enter_scene: 'Enter Scene'
+  },
+  a_frame_engine: {
+    title: 'A-Frame Virtual Reality',
+    end_vr: 'End VR',
+    vr_mode: 'VR Mode',
+    header: {
+      map_index: 'Map Index'
+    },
+    menu: {
+      title: '360° Virtual Tours',
+      close_menu: 'Close Menu'
+    }
   },
   krpano_demo_page: {
     hero: {

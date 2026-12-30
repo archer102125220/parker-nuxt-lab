@@ -3,9 +3,9 @@ const { t } = useI18n();
 useHead({
   titleTemplate: (titleChunk) => {
     // return titleChunk ? `${titleChunk} | 探索馬祖` : "探索馬祖";
-    return titleChunk
-      ? `${titleChunk} | ${t('aframe_item_title')}`
-      : t('aframe_item_title');
+    return typeof titleChunk === 'string' && titleChunk !== ''
+      ? `${titleChunk} | ${t('a_frame_engine.title')}`
+      : t('a_frame_engine.title');
   }
 });
 
@@ -476,10 +476,10 @@ onUnmounted(() => {
               <img
                 src="/a-frame/img/icons/over_a_frame-icon.svg"
                 class="a_frame_engine-btn_block-btn-icon"
-                alt="結束VR(End)"
+                :alt="$t('a_frame_engine.end_vr')"
               />
               <div class="a_frame_engine-btn_block-btn-label">
-                {{ $t('vr_header_1_1') }}
+                {{ $t('a_frame_engine.end_vr') }}
                 <!-- <p>結束VR</p>
                 <p>End</p> -->
               </div>
@@ -516,10 +516,10 @@ onUnmounted(() => {
             <img
               src="/a-frame/img/icons/vr_mode-icon.svg"
               class="a_frame_engine-btn_block-btn-icon"
-              alt="VR模式(VR Mode)"
+              :alt="$t('a_frame_engine.vr_mode')"
             />
             <div class="a_frame_engine-btn_block-btn-label">
-              {{ $t('a_frame_engine_2') }}
+              {{ $t('a_frame_engine.vr_mode') }}
               <!-- <p>VR模式</p>
               <p>VR Mode</p> -->
             </div>

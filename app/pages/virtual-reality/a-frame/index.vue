@@ -42,7 +42,7 @@ useHeadMataData({
         class="a_frame_page-link_btn"
         :to="$localePath('/virtual-reality/a-frame/aurora')"
       >
-        進入場景
+        {{ $t('a_frame_page.enter_scene') }}
       </NuxtLink>
     </div>
   </div>
