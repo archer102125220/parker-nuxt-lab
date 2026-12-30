@@ -28,7 +28,7 @@ export const useAFrameStore = defineStore('a_frame_store', {
       // if (route.href === AFRAME_PATH_PREFIX + '/matsu-map') {
       //   return {
       //     // title: "探索馬祖(Explore Matsu)",
-      //     title: '360vr_item_title',
+      //     title: 'aframe_item_title',
       //     route_name: AFRAME_PATH_PREFIX + '/matsu-map',
       //     zh_title: 'a-frame 測試頁',
       //     en_title: 'a-frame test page'

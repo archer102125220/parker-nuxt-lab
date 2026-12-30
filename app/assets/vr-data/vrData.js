@@ -46,7 +46,7 @@ export const vrData = {
         <p>北海坑道座落於鐵板海岸線，深入山體，穿越岩壁，形成「井」字型的水道網絡。水道高18公尺，寬10公尺，長640公尺。潮汐上升時水位可達8公尺，退潮時則為4公尺。步道全長700公尺，一圈走完約需30分鐘，但需根據潮汐的漲退情況而定。</p>
         <p lang_first_en>In 1968, the ROC military launched the "Beihai Project" to build a series of underground docks in Matsu for guerrilla warfare. After the military opened these tunnels to the public, they became a unique war-time landscape in Matsu. If you have never visited Beihai Tunnels, it is as if you have never been to Matsu.</p>
         <p>Beihai Tunnels are located on the Iron Plate coast line, extending deep into the mountain and through the rock wall, forming a "well" shaped network of waterways. The water channels are 18 meters high, 10 meters wide, and 640 meters long. The water level can rise up to 8 meters during high tide and drop to 4 meters during low tide. The trail is 700 meters long and takes about 30 minutes to walk around, depending on the tides.</p>`,
-        img: '/360vr/map/beihai_tunnel.webp',
+        // img: '/360vr/map/beihai_tunnel.webp',
         zh_trigger_label: '北海坑道',
         en_trigger_label: 'Beihai Tunnel',
         triggerLabelScale: '2 2 0'

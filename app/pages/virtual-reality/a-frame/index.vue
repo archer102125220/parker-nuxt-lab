@@ -43,7 +43,7 @@ useHeadMataData({
       </NuxtLink>
 
       <NuxtLink
-        class="a_frame_page-back_btn"
+        class="a_frame_page-link_btn"
         :to="$localePath('/virtual-reality/a-frame/aurora')"
       >
         進入場景
@@ -60,6 +60,31 @@ useHeadMataData({
   border: 2px solid rgba(99, 102, 241, 0.8);
   background: rgba(99, 102, 241, 0.2);
   box-shadow: 0 0 15px rgba(99, 102, 241, 0.5) inset;
+}
+
+%btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 999px;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+  }
+
+  &:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+  }
 }
 
 @keyframes float {
@@ -218,28 +243,11 @@ useHeadMataData({
   }
 
   &-back_btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 32px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #fff;
-    text-decoration: none;
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    border-radius: 999px;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-    transition: all 0.3s ease;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
-    }
-
-    &:active {
-      transform: translateY(1px);
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
-    }
+    @extend %btn;
+  }
+  &-link_btn {
+    @extend %btn;
+    margin-top: 16px;
   }
 }
 </style>

@@ -88,7 +88,7 @@ defineExpose({ el });
 
 <template>
   <div ref="el" class="aFrame_layout_header" :style="cssVariable">
-    <NuxtLink :to="goBack?.link || '/360vr'">
+    <NuxtLink :to="goBack?.link || aFrameStore.aframePathPrefix">
       <el-button class="aFrame_layout_header-back_btn" text round>
         <NuxtImg
           class="aFrame_layout_header-back_btn-icon"

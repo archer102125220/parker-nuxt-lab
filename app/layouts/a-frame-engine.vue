@@ -9,8 +9,8 @@ useHead({
   titleTemplate: (titleChunk) => {
     // return titleChunk ? `${titleChunk} | 探索馬祖` : "探索馬祖";
     return titleChunk
-      ? `${titleChunk} | ${t('360vr_item_title')}`
-      : t('360vr_item_title');
+      ? `${titleChunk} | ${t('aframe_item_title')}`
+      : t('aframe_item_title');
   }
 });
 
@@ -475,7 +475,7 @@ onUnmounted(() => {
         /> -->
         <div ref="btnBlockDom" class="a_frame_engine-btn_block">
           <v-btn class="a_frame_engine-btn_block-btn">
-            <NuxtLink to="/360vr">
+            <NuxtLink :to="aFrameStore.aframePathPrefix">
               <img
                 src="/a-frame/img/icons/over_a_frame-icon.svg"
                 class="a_frame_engine-btn_block-btn-icon"
@@ -489,7 +489,7 @@ onUnmounted(() => {
             </NuxtLink>
           </v-btn>
           <v-btn class="a_frame_engine-btn_block-btn">
-            <NuxtLink to="/360vr/matsu-map">
+            <NuxtLink :to="aFrameStore.aframePathPrefix + '/map'">
               <img
                 src="/a-frame/img/icons/map-icon.svg"
                 class="a_frame_engine-btn_block-btn-icon"

@@ -13,18 +13,16 @@ export default defineNuxtRouteMiddleware((to) => {
 
   const routeBaseName = getRouteBaseName(to);
 
-  console.log({ to, ['to.matched']: to.matched });
-
   const newLayoutName = LAYOUT_SETTING.find(({ path, exact, name }) => {
     const toHrefLocalePath =
       typeof path === 'string' && path !== '' ? getLocalePath(path) : undefined;
     const toMatchedPath = to.matched?.[0].path || '';
-    console.log({
-      toHrefLocalePath,
-      to,
-      routeBaseName,
-      ['toHrefLocalePath === toMatchedPath']: toHrefLocalePath === toMatchedPath
-    });
+    // console.log({
+    //   toHrefLocalePath,
+    //   to,
+    //   routeBaseName,
+    //   ['toHrefLocalePath === toMatchedPath']: toHrefLocalePath === toMatchedPath
+    // });
 
     return (
       (exact === true
@@ -32,7 +30,6 @@ export default defineNuxtRouteMiddleware((to) => {
         : to.href?.includes(toHrefLocalePath) ||
           toHrefLocalePath === toMatchedPath) || routeBaseName === name
     );
-    // to.name === name
   })?.layout;
 
   setPageLayout(
