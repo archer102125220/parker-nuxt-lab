@@ -166,6 +166,10 @@ onBeforeUnmount(() => {
     opacity: 1;
   }
 
+  :deep(.v-btn__content) {
+    --v-btn-size: auto;
+  }
+
   &-btn {
     // Display & Box Model
     width: 100%;
