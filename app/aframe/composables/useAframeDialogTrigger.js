@@ -3,7 +3,7 @@ import { useAFrameStore } from '@app/store/aFrameStore';
 
 export function useAframeDialogTrigger(aframeConfig) {
   const aframe = useAframe(aframeConfig);
-  const vrStore = useAFrameStore();
+  const aFrameStore = useAFrameStore();
   const componentName = 'aframe-dialog-trigger';
 
   watch(
@@ -30,7 +30,7 @@ export function useAframeDialogTrigger(aframeConfig) {
         windowTop: { type: 'string', default: '' }
       },
       init: function () {
-        this.vrStore = vrStore;
+        this.aFrameStore = aFrameStore;
         this.el.setAttribute('data-raycastable', '');
 
         const { dialogTitle, dialogContent, dialogImg, windowTop } = this.data;
@@ -45,15 +45,15 @@ export function useAframeDialogTrigger(aframeConfig) {
         this.el.addEventListener('click', this.onTriggerClick);
       },
       onTriggerClick: function () {
-        if (this.vrStore.isAFrameArMode === true) {
+        if (this.aFrameStore.isAFrameArMode === true) {
           return;
         }
 
-        this.vrStore.setDialogTrigger(true);
-        this.vrStore.setDialogTitle(this.dialogTitle);
-        this.vrStore.setDialogContent(this.dialogContent);
-        this.vrStore.setDialogImg(this.dialogImg);
-        this.vrStore.setDialogWindowTop(this.windowTop);
+        this.aFrameStore.setDialogTrigger(true);
+        this.aFrameStore.setDialogTitle(this.dialogTitle);
+        this.aFrameStore.setDialogContent(this.dialogContent);
+        this.aFrameStore.setDialogImg(this.dialogImg);
+        this.aFrameStore.setDialogWindowTop(this.windowTop);
       }
     });
   }

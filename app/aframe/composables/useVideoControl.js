@@ -3,7 +3,7 @@ import { useAFrameStore } from '@app/store/aFrameStore';
 
 export function useVideoControl(aframeConfig) {
   const aframe = useAframe(aframeConfig);
-  const vrStore = useAFrameStore();
+  const aFrameStore = useAFrameStore();
   const componentName = 'video-control';
 
   watch(
@@ -122,7 +122,7 @@ export function useVideoControl(aframeConfig) {
 
         this.playTrigger = false;
         this.playing = false;
-        this.vrStore = vrStore;
+        this.aFrameStore = aFrameStore;
         this.videoSrc = videoSrc;
         this.videoEl = videoEl;
         this.playerEl = videoEl || this.el;
@@ -146,7 +146,7 @@ export function useVideoControl(aframeConfig) {
         } else if (this.playTrigger === false && this.playing === true) {
           this.handlePause();
         }
-        if (this.vrStore.isAFrameArMode === true) {
+        if (this.aFrameStore.isAFrameArMode === true) {
           if (this.playBtnEl) {
             this.playBtnEl.setAttribute('visible', false);
             this.playBtnEl.visible = false;
@@ -185,13 +185,13 @@ export function useVideoControl(aframeConfig) {
         const visible = target.getAttribute('visible') || target.visible;
         const id = target.getAttribute('id') || target.id;
         if (
-          this.vrStore.isAFrameArMode === true &&
+          this.aFrameStore.isAFrameArMode === true &&
           (this.data.vrPlayBtnId === id || this.data.vrPauseBtnId === id) &&
           visible !== true
         ) {
           return;
         } else if (
-          this.vrStore.isAFrameArMode === false &&
+          this.aFrameStore.isAFrameArMode === false &&
           (this.data.playBtnId === id || this.data.pauseBtnId === id) &&
           visible !== true
         ) {
@@ -206,7 +206,7 @@ export function useVideoControl(aframeConfig) {
         } else {
           this.playTrigger = false;
           this.playing = false;
-          if (this.vrStore.isAFrameArMode === true) {
+          if (this.aFrameStore.isAFrameArMode === true) {
             this.handleAFrameBtn(true);
           } else {
             this.handleBtn(true);
@@ -257,7 +257,7 @@ export function useVideoControl(aframeConfig) {
       handlePlay() {
         this.playerEl.play();
         this.playing = true;
-        if (this.vrStore.isAFrameArMode === true) {
+        if (this.aFrameStore.isAFrameArMode === true) {
           this.handleAFrameBtn(false);
         } else {
           this.handleBtn(false);
@@ -266,7 +266,7 @@ export function useVideoControl(aframeConfig) {
       handlePause() {
         this.playerEl.pause();
         this.playing = false;
-        if (this.vrStore.isAFrameArMode === true) {
+        if (this.aFrameStore.isAFrameArMode === true) {
           this.handleAFrameBtn(true);
         } else {
           this.handleBtn(true);

@@ -3,7 +3,7 @@ import { useAFrameStore } from '@app/store/aFrameStore';
 
 export function useAframeSkyAnimation(aframeConfig) {
   const aframe = useAframe(aframeConfig);
-  const vrStore = useAFrameStore();
+  const aFrameStore = useAFrameStore();
   const componentName = 'aframe-sky-animation';
 
   watch(
@@ -29,7 +29,7 @@ export function useAframeSkyAnimation(aframeConfig) {
         const dur = 200;
         this.dur = dur;
         this.oldSrc = src;
-        this.vrStore = vrStore;
+        this.aFrameStore = aFrameStore;
 
         // https://aframe.io/docs/1.4.0/components/animation.html
         this.el.setAttribute('animation__001', {
@@ -67,12 +67,12 @@ export function useAframeSkyAnimation(aframeConfig) {
             if (typeof callback === 'function') {
               callback();
             }
-            this.vrStore.setAFrameLoading(false);
+            this.aFrameStore.setAFrameLoading(false);
           }, this.dur - 40);
         });
       },
       onFadeout(callback) {
-        this.vrStore.setAFrameLoading(true);
+        this.aFrameStore.setAFrameLoading(true);
         return new Promise((resolve, reject) => {
           this.el.emit('fadeout', null, false);
           setTimeout(() => {

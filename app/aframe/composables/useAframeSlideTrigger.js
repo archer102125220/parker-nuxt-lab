@@ -3,7 +3,7 @@ import { useAFrameStore } from '@app/store/aFrameStore';
 
 export function useAframeSlideTrigger(aframeConfig) {
   const aframe = useAframe(aframeConfig);
-  const vrStore = useAFrameStore();
+  const aFrameStore = useAFrameStore();
   const componentName = 'aframe-slide-trigger';
 
   watch(
@@ -27,7 +27,7 @@ export function useAframeSlideTrigger(aframeConfig) {
         slideImgList: { type: 'string', default: '[]' }
       },
       init: function () {
-        this.vrStore = vrStore;
+        this.aFrameStore = aFrameStore;
         this.el.setAttribute('data-raycastable', '');
 
         const { slideImgList } = this.data;
@@ -42,10 +42,10 @@ export function useAframeSlideTrigger(aframeConfig) {
         this.el.addEventListener('click', this.onTriggerClick);
       },
       onTriggerClick: function () {
-        if (this.vrStore.isAFrameArMode === false) {
-          this.vrStore.setSlideTrigger(true);
+        if (this.aFrameStore.isAFrameArMode === false) {
+          this.aFrameStore.setSlideTrigger(true);
         }
-        this.vrStore.setSlideImgList(this.slideImgList);
+        this.aFrameStore.setSlideImgList(this.slideImgList);
       }
     });
   }

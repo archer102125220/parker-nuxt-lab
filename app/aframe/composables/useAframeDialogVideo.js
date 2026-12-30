@@ -3,7 +3,7 @@ import { useAFrameStore } from '@app/store/aFrameStore';
 
 export function useAframeDialogVideo(aframeConfig) {
   const aframe = useAframe(aframeConfig);
-  const vrStore = useAFrameStore();
+  const aFrameStore = useAFrameStore();
   const componentName = 'aframe-dialog-video-trigger';
 
   watch(
@@ -30,7 +30,7 @@ export function useAframeDialogVideo(aframeConfig) {
         vrDialogVideoId: { type: 'string', default: '' }
       },
       init: function () {
-        this.vrStore = vrStore;
+        this.aFrameStore = aFrameStore;
         this.el.setAttribute('data-raycastable', '');
 
         const { dialogVideoTitle, videoSrc, youtubeId } = this.data;
@@ -44,8 +44,8 @@ export function useAframeDialogVideo(aframeConfig) {
         this.el.addEventListener('click', this.onTriggerClick);
       },
       onTriggerClick: function () {
-        if (this.vrStore.isAFrameArMode === false) {
-          this.vrStore.setVideoTrigger(true);
+        if (this.aFrameStore.isAFrameArMode === false) {
+          this.aFrameStore.setVideoTrigger(true);
         } else {
           const vrDialogId = this.data.vrDialogId;
           if (import.meta.dev) {
@@ -53,9 +53,9 @@ export function useAframeDialogVideo(aframeConfig) {
           }
         }
 
-        this.vrStore.setVideoTitle(this.dialogVideoTitle);
-        this.vrStore.setVideoSrc(this.videoSrc);
-        this.vrStore.setYoutubeId(this.youtubeId);
+        this.aFrameStore.setVideoTitle(this.dialogVideoTitle);
+        this.aFrameStore.setVideoSrc(this.videoSrc);
+        this.aFrameStore.setYoutubeId(this.youtubeId);
       }
     });
   }

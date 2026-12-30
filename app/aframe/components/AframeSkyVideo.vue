@@ -12,7 +12,7 @@ const props = defineProps({
   pauseIconScale: { type: String, default: null }
 });
 
-const vrStore = useAFrameStore();
+const aFrameStore = useAFrameStore();
 const systemStore = useSystemStore();
 
 const _id = useState('__aframe_sky_video_id', () => -1);
@@ -58,7 +58,7 @@ const statePlayIconPosition = computed(() => {
     props.playIconPosition !== ''
   ) {
     _statePlayIconPosition = props.playIconPosition;
-  } else if (vrStore.isAFrameArMode === true) {
+  } else if (aFrameStore.isAFrameArMode === true) {
     _statePlayIconPosition = '0 1.5 -1.5';
   }
 
@@ -70,7 +70,7 @@ const statePlayIconScale = computed(() => {
 
   if (typeof props.playIconScale === 'string' && props.playIconScale !== '') {
     _statePlayIconScale = props.playIconScale;
-  } else if (vrStore.isAFrameArMode === true) {
+  } else if (aFrameStore.isAFrameArMode === true) {
     _statePlayIconScale = '1 1 1';
   } else if (systemStore.isMobile === true) {
     _statePlayIconScale = '0.1 0.1 0.1';
@@ -100,7 +100,7 @@ const statePauseIconPosition = computed(() => {
     props.pauseIconPosition !== ''
   ) {
     _statePauseIconPosition = props.pauseIconPosition;
-  } else if (vrStore.isAFrameArMode === true) {
+  } else if (aFrameStore.isAFrameArMode === true) {
     _statePauseIconPosition = '-1.5 1.5 -2';
   } else if (systemStore.isTabletOnly === true) {
     _statePauseIconPosition = '-0.13 -0.08 -0.25';
@@ -116,7 +116,7 @@ const statePauseIconScale = computed(() => {
 
   if (typeof props.pauseIconScale === 'string' && props.pauseIconScale !== '') {
     _statePauseIconScale = props.pauseIconScale;
-  } else if (vrStore.isAFrameArMode === true) {
+  } else if (aFrameStore.isAFrameArMode === true) {
     _statePauseIconScale = '1 1 1';
   }
 

@@ -3,7 +3,7 @@ import { useAFrameStore } from '@app/store/aFrameStore';
 
 export function useAframeLink(aframeConfig) {
   const aframe = useAframe(aframeConfig);
-  const vrStore = useAFrameStore();
+  const aFrameStore = useAFrameStore();
   const router = useRouter();
   const componentName = 'aframe-link';
 
@@ -29,7 +29,7 @@ export function useAframeLink(aframeConfig) {
         linkQyery: { type: 'string', default: '{}' }
       },
       init: function () {
-        this.vrStore = vrStore;
+        this.aFrameStore = aFrameStore;
         this.el.setAttribute('data-raycastable', '');
 
         const { linkPath, linkQyery } = this.data;
@@ -48,7 +48,7 @@ export function useAframeLink(aframeConfig) {
         this.el.addEventListener('click', this.onLinkButtonClick);
       },
       onLinkButtonClick: async function () {
-        this.vrStore.setAFrameLoading(true);
+        this.aFrameStore.setAFrameLoading(true);
         const skyDom = document.querySelector(
           '.' + aframe.value.api.skyAnimationClassName
         );
