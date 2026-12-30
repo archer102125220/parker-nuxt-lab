@@ -31,7 +31,7 @@ const aFrameStore = useAFrameStore();
 const route = useRoute();
 
 const linkList = computed(() =>
-  aFrameStore.vrSetting.map((link) => ({
+  aFrameStore.aFrameSetting.map((link) => ({
     ...link,
     list: (link.list || []).map((_link) => {
       const linkPath = aFrameStore.aframePathPrefix + _link.route_name;
@@ -109,8 +109,8 @@ watch(
 
 onMounted(async () => {
   if (
-    Array.isArray(aFrameStore.vrSetting) === false ||
-    aFrameStore.vrSetting?.length <= 0
+    Array.isArray(aFrameStore.aFrameSetting) === false ||
+    aFrameStore.aFrameSetting?.length <= 0
   ) {
     const [{ default: _vrSetting }, { default: _vrData }] = await Promise.all([
       import('@app/assets/vr-data/vrSetting'),
