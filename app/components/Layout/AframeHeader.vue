@@ -1,6 +1,6 @@
 <script setup>
 import { useSystemStore } from '@/store/system';
-import { useAFrameStore } from '@/store/aFrameStore';
+import { useAFrameStore } from '@app/store/aFrameStore';
 
 const props = defineProps({
   menuTrigger: { type: Boolean, default: false },
@@ -18,7 +18,7 @@ const systemStore = useSystemStore();
 const el = useTemplateRef('el');
 const vrLayoutHeaderWidth = ref('auto');
 const rwdHeaderTrigger = ref(false);
-const title = computed(() => aFrameStore.vrPageSetting.title || '');
+const title = computed(() => aFrameStore.aFramePageSetting.title || '');
 const cssVariable = computed(() => {
   const windowInnerHeight = systemStore.windowInnerHeight;
   const _cssVariable = {

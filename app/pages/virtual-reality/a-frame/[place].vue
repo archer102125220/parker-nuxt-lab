@@ -24,7 +24,7 @@ const videoList = computed(
 //   () => aFrameStore.aFrameData?.[route.params.place]?.dialogVideo || []
 // );
 useHeadMataData({
-  title: aFrameStore.vrPageSetting.title
+  title: aFrameStore.aFramePageSetting.title
 });
 </script>
 

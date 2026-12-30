@@ -1,6 +1,6 @@
 // aFrameData
 export const vrData = {
-  beihai_tunnel: {
+  aurora: {
     guidedTourDialog: {},
     // 影片測試
     video: [
@@ -24,16 +24,16 @@ export const vrData = {
       // },
     ],
     link: [
-      {
-        id: 'beihai_tunnel_corridor',
-        zh_name: '坑道走廊',
-        en_name: 'Beihai Tunnel Corridor',
-        // titleScale: "2 2 0",
-        position: '-15 0 -1.9',
-        rotation: '0 90 0',
-        scale: '2 2 0',
-        route_name: 'beihai_tunnel_corridor'
-      }
+      // {
+      //   id: 'beihai_tunnel_corridor',
+      //   zh_name: '坑道走廊',
+      //   en_name: 'Beihai Tunnel Corridor',
+      //   // titleScale: "2 2 0",
+      //   position: '-15 0 -1.9',
+      //   rotation: '0 90 0',
+      //   scale: '2 2 0',
+      //   route_name: 'beihai_tunnel_corridor'
+      // }
     ],
     dialog: [
       {

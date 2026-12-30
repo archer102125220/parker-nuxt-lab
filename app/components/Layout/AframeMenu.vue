@@ -1,6 +1,6 @@
 <script setup>
 import { useSystemStore } from '@/store/system';
-import { useAFrameStore } from '@/store/aFrameStore';
+import { useAFrameStore } from '@app/store/aFrameStore';
 
 const props = defineProps({
   open: { type: Boolean, default: false }
@@ -116,8 +116,8 @@ onMounted(async () => {
     aFrameStore.vrSetting?.length <= 0
   ) {
     const [{ default: _vrSetting }, { default: _vrData }] = await Promise.all([
-      import('@/assets/vr-data/vrSetting'),
-      import('@/assets/vr-data/vrData')
+      import('@app/assets/vr-data/vrSetting'),
+      import('@app/assets/vr-data/vrData')
     ]);
     aFrameStore.setVrSetting(_vrSetting);
     aFrameStore.setVrData(_vrData);

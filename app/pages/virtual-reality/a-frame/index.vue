@@ -18,7 +18,7 @@ useHeadMataData({
 
 <template>
   <div class="a_frame_page">
-    <AFrameSkyAssets />
+    <AframeSkyAssets />
     <div class="a_frame_page-container">
       <div class="a_frame_page-container-icon_wrapper">
         <div class="a_frame_page-container-icon_wrapper-cube">
@@ -40,6 +40,13 @@ useHeadMataData({
 
       <NuxtLink class="a_frame_page-back_btn" :to="$localePath('/')">
         {{ $t('a_frame_page.back_home') }}
+      </NuxtLink>
+
+      <NuxtLink
+        class="a_frame_page-back_btn"
+        :to="$localePath('/virtual-reality/a-frame/aurora')"
+      >
+        進入場景
       </NuxtLink>
     </div>
   </div>

@@ -1,5 +1,5 @@
 <script setup>
-import { useAFrameStore } from '@/store/aFrameStore';
+import { useAFrameStore } from '@app/store/aFrameStore';
 
 const aFrameStore = useAFrameStore();
 
@@ -10,8 +10,8 @@ onMounted(async () => {
   ) {
     const [{ default: _aFrameSetting }, { default: _aFrameData }] =
       await Promise.all([
-        import('@/assets/vr-data/vrSetting'),
-        import('@/assets/vr-data/vrData')
+        import('@app/assets/vr-data/vrSetting'),
+        import('@app/assets/vr-data/vrData')
       ]);
     aFrameStore.setAFrameSetting(_aFrameSetting);
     aFrameStore.setAFrameData(_aFrameData);
