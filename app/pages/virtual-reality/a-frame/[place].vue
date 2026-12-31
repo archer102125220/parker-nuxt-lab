@@ -27,8 +27,8 @@ useHeadMataData({
 </script>
 
 <template>
-  <a-entity class="vr_engine_page">
-    <template v-if="aFrameStore.aframeLoad === true">
+  <a-entity class="a_frame_place_page">
+    <template v-if="aFrameStore.aframeLoaded === true">
       <AframeLink
         v-for="(linkItem, linkIndex) in linkList"
         :key="`${linkItem.id}-${linkIndex}`"
@@ -188,6 +188,6 @@ useHeadMataData({
 </template>
 
 <style lang="scss" scoped>
-.vr_engine_page {
+.a_frame_place_page {
 }
 </style>

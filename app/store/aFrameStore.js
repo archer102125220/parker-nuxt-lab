@@ -4,7 +4,7 @@ const AFRAME_PATH_PREFIX = '/virtual-reality/a-frame/';
 
 export const useAFrameStore = defineStore('a_frame_store', {
   state: () => ({
-    aframeLoad: false,
+    aframeLoaded: false,
     assetList: [],
     isAFrameArMode: false,
     dialogTrigger: false,
@@ -65,8 +65,8 @@ export const useAFrameStore = defineStore('a_frame_store', {
       );
     },
 
-    setAframeLoad(payload = false) {
-      this.aframeLoad = payload;
+    setAframeLoaded(payload = false) {
+      this.aframeLoaded = payload;
     },
     putAssetList(payload = []) {
       const assetList = this.assetList;

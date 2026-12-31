@@ -1,3 +1,5 @@
+// 免費 sky 素材 https://rosebud.ai/skyboxes
+
 // aFrameSetting
 export const vrSetting = [
   {
@@ -16,14 +18,24 @@ export const vrSetting = [
         img: '/a-frame/map/aurora.png',
         zh_link_lable: '極光場景',
         en_link_lable: 'Aurora Sky',
-        route_name: 'aurora'
+        route_name: 'aurora',
+        sub_list: [
+          {
+            title: 'a-frame sea sky',
+            name: 'sea',
+            sky: '/a-frame/img/sky-img/sea-4096x2048.webp',
+            img: '/a-frame/map/sea.webp',
+            route_name: 'sea',
+            listDisplay: false
+          }
+        ]
       }
       // {
       //   // title: "媽祖天后宮(Matsu Mazu Temple)",
       //   title: '360vr_spot_14',
       //   name: 'matsu_mazu_temple_1',
       //   sky: '/a-frame/img/sky-img/matsu_mazu_temple_1.webp',
-      //   img: '/360vr/map/matsu_mazu_temple.webp',
+      //   img: '/a-frame/map/matsu_mazu_temple.webp',
       //   zh_link_lable: '媽祖天后宮',
       //   en_link_lable: 'Matsu Mazu Temple',
       //   route_name: 'matsu_mazu_temple_1',
@@ -33,7 +45,7 @@ export const vrSetting = [
       //       title: '360vr_spot_14',
       //       name: 'matsu_mazu_temple_2',
       //       sky: '/a-frame/img/sky-img/matsu_mazu_temple_2.webp',
-      //       img: '/360vr/map/matsu_mazu_temple.webp',
+      //       img: '/a-frame/map/matsu_mazu_temple.webp',
       //       route_name: 'matsu_mazu_temple_2',
       //       listDisplay: false
       //     }
@@ -45,7 +57,7 @@ export const vrSetting = [
       //   name: 'jinsha_settlement_1',
       //   sky: '/a-frame/img/sky-img/jinsha_settlement_1.webp',
       //   // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-      //   img: '/360vr/map/jinsha_settlement.webp',
+      //   img: '/a-frame/map/jinsha_settlement.webp',
       //   zh_link_lable: '津沙聚落',
       //   en_link_lable: 'Jinsha Settlement',
       //   route_name: 'jinsha_settlement_1',
@@ -55,7 +67,7 @@ export const vrSetting = [
       //       name: 'jinsha_settlement_2',
       //       sky: '/a-frame/img/sky-img/jinsha_settlement_2.webp',
       //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-      //       img: '/360vr/map/jinsha_settlement.webp',
+      //       img: '/a-frame/map/jinsha_settlement.webp',
       //       route_name: 'jinsha_settlement_2',
       //       listDisplay: false
       //     }
@@ -67,7 +79,7 @@ export const vrSetting = [
       //   name: 'beihai_tunnel',
       //   sky: '/a-frame/img/sky-img/beihai_tunnel.webp',
       //   // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-      //   img: '/360vr/map/beihai_tunnel.webp',
+      //   img: '/a-frame/map/beihai_tunnel.webp',
       //   zh_link_lable: '北海坑道',
       //   en_link_lable: 'Beihai Tunnel',
       //   route_name: 'beihai_tunnel',
@@ -105,7 +117,7 @@ export const vrSetting = [
   //   zh_title: '北竿',
   //   en_title: 'Beigan',
   //   name: 'beigan',
-  //   map_img: '/360vr/map/map_beigan.webp',
+  //   map_img: '/a-frame/map/map_beigan.webp',
   //   list: [
   //     {
   //       // title: "大坵(Daqiu)",
@@ -113,7 +125,7 @@ export const vrSetting = [
   //       name: 'daqiu',
   //       sky: '/a-frame/img/sky-img/daqiu.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       img: '/360vr/map/daqiu.webp',
+  //       img: '/a-frame/map/daqiu.webp',
   //       zh_link_lable: '大坵',
   //       en_link_lable: 'Daqiu',
   //       route_name: 'daqiu'
@@ -124,7 +136,7 @@ export const vrSetting = [
   //       name: 'qinbi_village',
   //       sky: '/a-frame/img/sky-img/qinbi_village.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       img: '/360vr/map/qinbi_village.webp',
+  //       img: '/a-frame/map/qinbi_village.webp',
   //       zh_link_lable: '芹壁聚落',
   //       en_link_lable: 'Qinbi Village',
   //       route_name: 'qinbi_village'
@@ -135,7 +147,7 @@ export const vrSetting = [
   //       name: 'shangli_mansion',
   //       sky: '/a-frame/img/sky-img/shangli_mansion.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       img: '/360vr/map/shangli_mansion.webp',
+  //       img: '/a-frame/map/shangli_mansion.webp',
   //       zh_link_lable: '坂里大宅',
   //       en_link_lable: 'Banli Village',
   //       route_name: 'shangli_mansion'
@@ -147,7 +159,7 @@ export const vrSetting = [
   //   zh_title: '東引',
   //   en_title: 'Dongyin',
   //   name: 'dongyin',
-  //   map_img: '/360vr/map/map_dongyin.webp',
+  //   map_img: '/a-frame/map/map_dongyin.webp',
   //   list: [
   //     {
   //       // title: "國之北疆(Northernmost Frontier)",
@@ -155,7 +167,7 @@ export const vrSetting = [
   //       name: 'northernmost_frontier',
   //       sky: '/a-frame/img/sky-img/northernmost_frontier.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       img: '/360vr/map/northernmost_frontier.webp',
+  //       img: '/a-frame/map/northernmost_frontier.webp',
   //       zh_link_lable: '國之北疆',
   //       en_link_lable: 'Northernmost Frontier',
   //       route_name: 'northernmost_frontier'
@@ -165,7 +177,7 @@ export const vrSetting = [
   //       title: '360vr_spot_13',
   //       name: 'andong_tunnel_1',
   //       sky: '/a-frame/img/sky-img/andong_tunnel_1.webp',
-  //       img: '/360vr/map/andong_tunnel.webp',
+  //       img: '/a-frame/map/andong_tunnel.webp',
   //       zh_link_lable: '安東坑道',
   //       en_link_lable: 'Andong Tunnel',
   //       route_name: 'andong_tunnel_1',
@@ -174,7 +186,7 @@ export const vrSetting = [
   //           title: '安東坑道(Andong Tunnel)',
   //           name: 'andong_tunnel_2',
   //           sky: '/a-frame/img/sky-img/andong_tunnel_2.webp',
-  //           img: '/360vr/map/andong_tunnel.webp',
+  //           img: '/a-frame/map/andong_tunnel.webp',
   //           route_name: 'andong_tunnel_2',
   //           listDisplay: false
   //         }
@@ -186,7 +198,7 @@ export const vrSetting = [
   //       name: 'dongyin_lighthouse',
   //       sky: '/a-frame/img/sky-img/dongyin_lighthouse.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       img: '/360vr/map/dongyin_lighthouse.webp',
+  //       img: '/a-frame/map/dongyin_lighthouse.webp',
   //       zh_link_lable: '東引島燈塔',
   //       en_link_lable: 'Dongyin Lighthouse',
   //       route_name: 'dongyin_lighthouse',
@@ -246,7 +258,7 @@ export const vrSetting = [
   //   zh_title: '莒光',
   //   en_title: 'Ju Guang',
   //   name: 'ju_guang',
-  //   map_img: '/360vr/map/map_ju_guang.webp',
+  //   map_img: '/a-frame/map/map_ju_guang.webp',
   //   list: [
   //     {
   //       // title: "有榕路(Banyan tree tunnel)",
@@ -254,7 +266,7 @@ export const vrSetting = [
   //       name: 'banyan_tree_tunnel',
   //       sky: '/a-frame/img/sky-img/banyan_tree_tunnel.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       // img: "/360vr/map/banyan_tree_tunnel.jpg",
+  //       // img: "/a-frame/map/banyan_tree_tunnel.jpg",
   //       img: '/a-frame/dialog-img/莒光/有榕路.webp',
   //       zh_link_lable: '有榕路',
   //       en_link_lable: 'Banyan Tree Tunnel',
@@ -266,7 +278,7 @@ export const vrSetting = [
   //       name: 'fuzheng_village',
   //       sky: '/a-frame/img/sky-img/fuzheng_village.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       img: '/360vr/map/fuzheng_village.webp',
+  //       img: '/a-frame/map/fuzheng_village.webp',
   //       zh_link_lable: '福正聚落',
   //       en_link_lable: 'Fuzheng Village',
   //       route_name: 'fuzheng_village'
@@ -277,7 +289,7 @@ export const vrSetting = [
   //       name: 'dongquan_lighthouse',
   //       sky: '/a-frame/img/sky-img/dongquan_lighthouse.webp',
   //       // sky_video: "/a-frame/sky-video/beihai_tunnel_video.mp4",
-  //       img: '/360vr/map/dongquan_lighthouse.webp',
+  //       img: '/a-frame/map/dongquan_lighthouse.webp',
   //       zh_link_lable: '東莒燈塔',
   //       en_link_lable: 'Dongju Lighthouse',
   //       route_name: 'dongquan_lighthouse'

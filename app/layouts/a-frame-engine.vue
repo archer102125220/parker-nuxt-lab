@@ -326,9 +326,12 @@ onMounted(async () => {
   time = setTimeout(handleChackIsLandscape, ms);
   await nextTick();
   aFrameSettingList.value = aFrameStore.aFrameSetting;
+  await nextTick();
+  // aFrameStore.setAframeLoaded(true);
+  window.setAframeLoaded = (payload) => aFrameStore.setAframeLoaded(payload);
 });
 onUnmounted(() => {
-  aFrameStore.setAframeLoad(false);
+  aFrameStore.setAframeLoaded(false);
   // guidedTourDialogTrigger.value = false;
   if (time !== -1) {
     clearTimeout(time);

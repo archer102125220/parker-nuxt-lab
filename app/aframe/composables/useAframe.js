@@ -72,6 +72,35 @@ export function useAframe({
 
     if (safeAframe === null) return;
 
+    // console.log('handleModule 1');
+    // console.log({ safeAframe, ['safeAframe.THREE']: safeAframe.THREE });
+    // // aframe-html-shader所使用的 three.js版本過舊，需做以下處理
+    // safeAframe.THREE.Math = {
+    //   nearestPowerOfTwo: window.THREE.MathUtils.floorPowerOfTwo
+    // };
+    // Object.keys(safeAframe.THREE.MathUtils).forEach((key) => {
+    //   safeAframe.THREE.Math[key] = safeAframe.THREE.MathUtils[key];
+    // });
+    // console.log(safeAframe.THREE.PlaneGeometry);
+    // safeAframe.THREE.originPlaneGeometry = safeAframe.THREE.PlaneGeometry;
+    // console.log(safeAframe.THREE.originPlaneGeometry);
+    // safeAframe.THREE.PlaneGeometry = class newPlaneGeometry extends (
+    //   safeAframe.THREE.originPlaneGeometry
+    // ) {
+    //   constructor(...arg) {
+    //     super(...arg);
+    //     this.metadata = this.metadata || {};
+    //     this.metadata.parameters = this.parameters || {
+    //       width: 1,
+    //       height: 1,
+    //       widthSegments: 1,
+    //       heightSegments: 1
+    //     };
+    //   }
+    // };
+    // console.log(safeAframe.THREE.PlaneGeometry);
+    // console.log('handleModule 2');
+
     // 修改手機停用重力感應裝置下之操作模式並反轉拖動方向
     const PI_2 = Math.PI / 2;
     safeAframe.components['look-controls'].Component.prototype.onTouchMove =
