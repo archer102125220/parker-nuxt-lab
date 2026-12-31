@@ -1,7 +1,11 @@
+<script>
+import { useAframe } from '@app/aframe/composables/useAframe';
+import { useAframeSlideTrigger } from '@app/aframe/composables/useAframeSlideTrigger';
+</script>
 <script setup>
 const aframe = useAframe();
-const aFrameStore = useAFrameStore();
 useAframeSlideTrigger(aframe);
+const aFrameStore = useAFrameStore();
 
 const props = defineProps({
   htmlTemplateSeletor: { type: String, default: '' },

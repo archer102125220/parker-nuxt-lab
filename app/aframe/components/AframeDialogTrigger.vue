@@ -1,3 +1,7 @@
+<script>
+import { useAframe } from '@app/aframe/composables/useAframe';
+import { useAframeDialogTrigger } from '@app/aframe/composables/useAframeDialogTrigger';
+</script>
 <script setup>
 const aframe = useAframe();
 useAframeDialogTrigger(aframe);

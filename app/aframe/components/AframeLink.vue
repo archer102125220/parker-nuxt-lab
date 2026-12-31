@@ -1,3 +1,7 @@
+<script>
+import { useAframe } from '@app/aframe/composables/useAframe';
+import { useAframeLink } from '@app/aframe/composables/useAframeLink';
+</script>
 <script setup>
 const aframe = useAframe();
 useAframeLink(aframe);

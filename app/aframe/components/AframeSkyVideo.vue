@@ -1,3 +1,7 @@
+<script>
+import { useAframe } from '@app/aframe/composables/useAframe';
+import { useVideoControl } from '@app/aframe/composables/useVideoControl';
+</script>
 <script setup>
 const aframe = useAframe();
 useVideoControl(aframe);
