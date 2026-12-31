@@ -11,7 +11,7 @@ export function useAframe({
     try {
       if (
         window.AFRAME !== undefined &&
-        (process.env.IS_DEV || import.meta.env.IS_DEV)
+        (process.env.IS_DEV === 'true' || import.meta.env.IS_DEV === 'true')
       ) {
         console.log('%cAFrame has been loaded.', 'color: #ef9b00;');
       }
@@ -20,9 +20,9 @@ export function useAframe({
         await beforeAframeLoad();
       }
 
-      await import('aframe');
+      const { default: aframeModule } = await import('aframe');
 
-      handleModule();
+      handleModule(aframeModule);
 
       await Promise.all([
         import('aframe-event-set-component'),
@@ -33,7 +33,7 @@ export function useAframe({
       ]);
 
       if (typeof getAframe === 'function') {
-        await getAframe(window.AFRAME);
+        await getAframe(aframeModule);
       }
 
       const html = document.querySelector('html');
@@ -42,18 +42,18 @@ export function useAframe({
         html.classList.add('a-fullscreen');
       }
 
-      aframe.api.value = window.AFRAME;
+      aframe.api.value = aframeModule;
 
       await nextTick();
 
       if (typeof afterAframeLoad === 'function') {
-        await afterAframeLoad(window.AFRAME);
+        await afterAframeLoad(aframeModule);
       }
     } catch (error) {
       console.error(error);
     }
 
-    return window?.AFRAME;
+    return aframe.api.value;
   }
 
   const aframe = inject(AFRAME_KEY, { init: aframeInit, api: ref(null) });
@@ -63,10 +63,15 @@ export function useAframe({
     }
   });
 
-  function handleModule() {
+  function handleModule(aframeModule) {
+    const safeAframe =
+      (aframeModule ?? typeof window !== 'undefined') ? window.AFRAME : null;
+
+    if (safeAframe === null) return;
+
     // 修改手機停用重力感應裝置下之操作模式並反轉拖動方向
     const PI_2 = Math.PI / 2;
-    window.AFRAME.components['look-controls'].Component.prototype.onTouchMove =
+    safeAframe.components['look-controls'].Component.prototype.onTouchMove =
       function (evt) {
         const canvas = this.el.sceneEl.canvas;
         const pitchObject = this.pitchObject;
@@ -98,7 +103,7 @@ export function useAframe({
         };
       };
     // 反轉拖動方向
-    window.AFRAME.components['look-controls'].Component.prototype.onMouseMove =
+    safeAframe.components['look-controls'].Component.prototype.onMouseMove =
       function (evt) {
         let movementX;
         let movementY;
