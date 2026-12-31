@@ -11,7 +11,10 @@ export function useAframe({
     try {
       if (
         window.AFRAME !== undefined &&
-        (process.env.IS_DEV === 'true' || import.meta.env.IS_DEV === 'true')
+        (process.env.IS_DEV === 'true' ||
+          process.env.NODE_ENV === 'development' ||
+          import.meta?.env?.IS_DEV === 'true' ||
+          import.meta?.dev === true)
       ) {
         console.log('%cAFrame has been loaded.', 'color: #ef9b00;');
       }
