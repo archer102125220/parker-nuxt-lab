@@ -47,7 +47,7 @@ export function useAframe({
       await nextTick();
 
       if (typeof afterAframeLoad === 'function') {
-        afterAframeLoad(window.AFRAME);
+        await afterAframeLoad(window.AFRAME);
       }
     } catch (error) {
       console.error(error);
