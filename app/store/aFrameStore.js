@@ -1,7 +1,6 @@
 import { defineStore } from 'pinia';
 
 const AFRAME_PATH_PREFIX = '/virtual-reality/a-frame/';
-const AFRAME_ASSET_ELEMENT_ID = 'a_frame_assets';
 
 export const useAFrameStore = defineStore('a_frame_store', {
   state: () => ({
@@ -128,9 +127,6 @@ export const useAFrameStore = defineStore('a_frame_store', {
     },
     aframePathPrefix() {
       return AFRAME_PATH_PREFIX;
-    },
-    aframeAssetElementId() {
-      return AFRAME_ASSET_ELEMENT_ID;
     }
   }
 });

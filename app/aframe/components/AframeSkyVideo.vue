@@ -3,6 +3,8 @@ import { useAframe } from '@app/aframe/composables/useAframe';
 import { useVideoControl } from '@app/aframe/composables/useVideoControl';
 </script>
 <script setup>
+import { AFRAME_ASSET_ELEMENT_ID } from '@app/aframe/constants';
+
 const aframe = useAframe();
 useVideoControl(aframe);
 
@@ -161,7 +163,7 @@ const statePauseIconScale = computed(() => {
       data-raycastable=""
     />
     <ClientOnly>
-      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
+      <Teleport :to="`#${AFRAME_ASSET_ELEMENT_ID}`">
         <img
           id="sky_video-play_icon"
           src="/a-frame/img/icons/video_play-button.svg"

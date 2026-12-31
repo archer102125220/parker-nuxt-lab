@@ -1,4 +1,6 @@
 <script setup>
+import { AFRAME_ASSET_ELEMENT_ID } from '@app/aframe/constants';
+
 const { t } = useI18n();
 useHead({
   titleTemplate: (titleChunk) => {
@@ -347,7 +349,7 @@ onUnmounted(() => {
       @after-aframe-load="afterAframeLoad"
     >
       <a-scene id="a_frame_engine-scene" xr-mode-ui="enterVRButton: #vrButton;">
-        <a-assets :id="aFrameStore.aframeAssetElementId">
+        <a-assets :id="AFRAME_ASSET_ELEMENT_ID">
           <slot name="assets" />
 
           <template v-for="(_aFrameSetting, index) in aFrameSettingList">

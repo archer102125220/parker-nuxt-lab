@@ -3,9 +3,10 @@ import { useAframe } from '@app/aframe/composables/useAframe';
 import { useAframeDialogTrigger } from '@app/aframe/composables/useAframeDialogTrigger';
 </script>
 <script setup>
+import { AFRAME_ASSET_ELEMENT_ID } from '@app/aframe/constants';
+
 const aframe = useAframe();
 useAframeDialogTrigger(aframe);
-const aFrameStore = useAFrameStore();
 
 const props = defineProps({
   src: { type: String, default: null },
@@ -72,7 +73,7 @@ const cssVariable = computed(() => {
     </template>
 
     <ClientOnly>
-      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
+      <Teleport :to="`#${AFRAME_ASSET_ELEMENT_ID}`">
         <img id="info-icon" src="/a-frame/img/icons/info.svg" />
       </Teleport>
     </ClientOnly>

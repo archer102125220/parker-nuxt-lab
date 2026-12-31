@@ -3,9 +3,10 @@ import { useAframe } from '@app/aframe/composables/useAframe';
 import { useAframeLink } from '@app/aframe/composables/useAframeLink';
 </script>
 <script setup>
+import { AFRAME_ASSET_ELEMENT_ID } from '@app/aframe/constants';
+
 const aframe = useAframe();
 useAframeLink(aframe);
-const aFrameStore = useAFrameStore();
 
 const props = defineProps({
   src: { type: String, default: null },
@@ -83,7 +84,7 @@ const material = computed(
     </template>
 
     <ClientOnly>
-      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
+      <Teleport :to="`#${AFRAME_ASSET_ELEMENT_ID}`">
         <img id="down-icon" src="/a-frame/img/icons/down.svg" />
         <img id="up-icon" src="/a-frame/img/icons/up.svg" />
       </Teleport>

@@ -3,9 +3,10 @@ import { useAframe } from '@app/aframe/composables/useAframe';
 import { useAframeSlideTrigger } from '@app/aframe/composables/useAframeSlideTrigger';
 </script>
 <script setup>
+import { AFRAME_ASSET_ELEMENT_ID } from '@app/aframe/constants';
+
 const aframe = useAframe();
 useAframeSlideTrigger(aframe);
-const aFrameStore = useAFrameStore();
 
 const props = defineProps({
   htmlTemplateSeletor: { type: String, default: '' },
@@ -68,7 +69,7 @@ const cssVariable = computed(() => {
     </template>
 
     <ClientOnly>
-      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
+      <Teleport :to="`#${AFRAME_ASSET_ELEMENT_ID}`">
         <img id="slide-icon" src="/a-frame/img/icons/image.svg" />
       </Teleport>
     </ClientOnly>

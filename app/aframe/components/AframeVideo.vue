@@ -3,9 +3,10 @@ import { useAframe } from '@app/aframe/composables/useAframe';
 import { useVideoControl } from '@app/aframe/composables/useVideoControl';
 </script>
 <script setup>
+import { AFRAME_ASSET_ELEMENT_ID } from '@app/aframe/constants';
+
 const aframe = useAframe();
 useVideoControl(aframe);
-const aFrameStore = useAFrameStore();
 
 const props = defineProps({
   videoId: { type: String, default: null },
@@ -166,7 +167,7 @@ const stateTitleScale = computed(() => {
       :video-control="`autoplay: ${autoplay};loop: ${loop};playBtnId: ${playBtnId};btnControlOnly: ${btnControlOnly};`"
     />
     <ClientOnly>
-      <Teleport :to="`#${aFrameStore.aframeAssetElementId}`">
+      <Teleport :to="`#${AFRAME_ASSET_ELEMENT_ID}`">
         <img
           id="video_play-icon"
           src="/a-frame/img/icons/video_play-button.svg"

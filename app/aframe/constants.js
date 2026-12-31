@@ -1,3 +1,6 @@
+export const AFRAME_ASSET_ELEMENT_ID = 'a_frame_assets';
+
+/** 於 Vue inject 的 key */
 export const AFRAME_KEY = '__aframe';
 
 /** aframe-dialog-trigger ，註冊於 A-Frame 的 component key ， 主要用來透過 store 來觸發 dialog 開關 */
