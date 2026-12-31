@@ -68,7 +68,7 @@ export function useAframe({
 
   function handleModule(aframeModule) {
     const safeAframe =
-      (aframeModule ?? typeof window !== 'undefined') ? window.AFRAME : null;
+      aframeModule ?? (typeof window !== 'undefined' ? window.AFRAME : null);
 
     if (safeAframe === null) return;
 
