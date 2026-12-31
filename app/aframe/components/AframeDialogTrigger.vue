@@ -1,4 +1,6 @@
 <script setup>
+const aframe = useAframe();
+useAframeDialogTrigger(aframe);
 const aFrameStore = useAFrameStore();
 
 const props = defineProps({

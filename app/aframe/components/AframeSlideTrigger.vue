@@ -1,5 +1,8 @@
 <script setup>
+const aframe = useAframe();
 const aFrameStore = useAFrameStore();
+useAframeSlideTrigger(aframe);
+
 const props = defineProps({
   htmlTemplateSeletor: { type: String, default: '' },
   iconPosition: { type: String, default: '-1.65 0 0' },

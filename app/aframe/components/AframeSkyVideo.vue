@@ -1,4 +1,7 @@
 <script setup>
+const aframe = useAframe();
+useVideoControl(aframe);
+
 const props = defineProps({
   videoId: { type: String, default: null },
   autoplay: { type: Boolean, default: true },

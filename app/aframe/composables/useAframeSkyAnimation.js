@@ -1,13 +1,21 @@
-import { useAframe } from '@app/aframe/composables/useAframe';
+import {
+  AFRAME_KEY,
+  AFRAME_SKY_ANIMATION_KEY,
+  AFRAME_SKY_ANIMATION_CLASS_NAME
+} from '@app/aframe/constants';
+
 import { useAFrameStore } from '@app/store/aFrameStore';
 
-export function useAframeSkyAnimation(aframeConfig) {
-  const aframe = useAframe(aframeConfig);
+/**
+ * 註冊後在 A-Frame 的 a-sky 元件上加上 aframe-sky-animation，即可觸發。
+ * EX：\<a-sky src="skyImg" aframe-sky-animation \/\>
+ */
+export function useAframeSkyAnimation(aframe) {
+  const currentAframe = inject(AFRAME_KEY, aframe);
   const aFrameStore = useAFrameStore();
-  const componentName = 'aframe-sky-animation';
 
   watch(
-    () => aframe.value.api,
+    () => currentAframe.api.value,
     (newAframe) => {
       handleRegister(newAframe);
     },
@@ -17,12 +25,12 @@ export function useAframeSkyAnimation(aframeConfig) {
   function handleRegister(newAframe) {
     if (
       newAframe === null ||
-      newAframe.components[componentName] !== undefined
+      newAframe.components[AFRAME_SKY_ANIMATION_KEY] !== undefined
     ) {
       return;
     }
 
-    newAframe.registerComponent(componentName, {
+    newAframe.registerComponent(AFRAME_SKY_ANIMATION_KEY, {
       schema: {},
       init: function () {
         const src = this.el.getAttribute('src');
@@ -50,8 +58,9 @@ export function useAframeSkyAnimation(aframeConfig) {
           loop: false,
           startEvents: 'fadein'
         });
-        aframe.value.api.skyAnimationClassName = '__sky_animation';
-        this.el.classList.add(aframe.value.api.skyAnimationClassName);
+        currentAframe.api.value.skyAnimationClassName =
+          AFRAME_SKY_ANIMATION_CLASS_NAME;
+        this.el.classList.add(currentAframe.api.value.skyAnimationClassName);
         this.onFadein = this.onFadein.bind(this);
         this.onFadeout = this.onFadeout.bind(this);
         this.el.onFadein = this.onFadein.bind(this);
@@ -60,7 +69,7 @@ export function useAframeSkyAnimation(aframeConfig) {
         this.el.onFadein();
       },
       onFadein(callback) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, _reject) => {
           this.el.emit('fadein', null, false);
           setTimeout(() => {
             resolve();
@@ -73,7 +82,7 @@ export function useAframeSkyAnimation(aframeConfig) {
       },
       onFadeout(callback) {
         this.aFrameStore.setAFrameLoading(true);
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, _reject) => {
           this.el.emit('fadeout', null, false);
           setTimeout(() => {
             resolve();
@@ -93,5 +102,5 @@ export function useAframeSkyAnimation(aframeConfig) {
     });
   }
 
-  return { handleRegister, aframe };
+  return { handleRegister, aframe: currentAframe };
 }

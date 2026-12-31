@@ -1,13 +1,13 @@
-import { useAframe } from '@app/aframe/composables/useAframe';
+import { AFRAME_KEY, AFRAME_DIALOG_VIDEO_KEY } from '@app/aframe/constants';
+
 import { useAFrameStore } from '@app/store/aFrameStore';
 
-export function useAframeDialogVideo(aframeConfig) {
-  const aframe = useAframe(aframeConfig);
+export function useAframeDialogVideo(aframe) {
+  const currentAframe = inject(AFRAME_KEY, aframe);
   const aFrameStore = useAFrameStore();
-  const componentName = 'aframe-dialog-video-trigger';
 
   watch(
-    () => aframe.value.api,
+    () => currentAframe.api.value,
     (newAframe) => {
       handleRegister(newAframe);
     },
@@ -17,12 +17,12 @@ export function useAframeDialogVideo(aframeConfig) {
   function handleRegister(newAframe) {
     if (
       newAframe === null ||
-      newAframe.components[componentName] !== undefined
+      newAframe.components[AFRAME_DIALOG_VIDEO_KEY] !== undefined
     ) {
       return;
     }
 
-    newAframe.registerComponent(componentName, {
+    newAframe.registerComponent(AFRAME_DIALOG_VIDEO_KEY, {
       schema: {
         dialogVideoTitle: { type: 'string', default: '' },
         videoSrc: { type: 'string', default: '' },
@@ -60,5 +60,5 @@ export function useAframeDialogVideo(aframeConfig) {
     });
   }
 
-  return { handleRegister, aframe };
+  return { handleRegister, aframe: currentAframe };
 }

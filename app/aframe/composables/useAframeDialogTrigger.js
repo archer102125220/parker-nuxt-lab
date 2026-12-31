@@ -1,13 +1,13 @@
-import { useAframe } from '@app/aframe/composables/useAframe';
+import { AFRAME_KEY, AFRAME_DIALOG_KEY } from '@app/aframe/constants';
+
 import { useAFrameStore } from '@app/store/aFrameStore';
 
-export function useAframeDialogTrigger(aframeConfig) {
-  const aframe = useAframe(aframeConfig);
+export function useAframeDialogTrigger(aframe) {
+  const currentAframe = inject(AFRAME_KEY, aframe);
   const aFrameStore = useAFrameStore();
-  const componentName = 'aframe-dialog-trigger';
 
   watch(
-    () => aframe.value.api,
+    () => currentAframe.api.value,
     (newAframe) => {
       handleRegister(newAframe);
     },
@@ -17,12 +17,12 @@ export function useAframeDialogTrigger(aframeConfig) {
   function handleRegister(newAframe) {
     if (
       newAframe === null ||
-      newAframe.components[componentName] !== undefined
+      newAframe.components[AFRAME_DIALOG_KEY] !== undefined
     ) {
       return;
     }
 
-    newAframe.registerComponent(componentName, {
+    newAframe.registerComponent(AFRAME_DIALOG_KEY, {
       schema: {
         dialogTitle: { type: 'string', default: '' },
         dialogContent: { type: 'string', default: '' },
@@ -58,5 +58,5 @@ export function useAframeDialogTrigger(aframeConfig) {
     });
   }
 
-  return { handleRegister, aframe };
+  return { handleRegister, aframe: currentAframe };
 }

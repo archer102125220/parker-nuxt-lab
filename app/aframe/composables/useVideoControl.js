@@ -1,13 +1,13 @@
-import { useAframe } from '@app/aframe/composables/useAframe';
+import { AFRAME_KEY, AFRAME_VIDEO_CONTROLS_KEY } from '@app/aframe/constants';
+
 import { useAFrameStore } from '@app/store/aFrameStore';
 
-export function useVideoControl(aframeConfig) {
-  const aframe = useAframe(aframeConfig);
+export function useVideoControl(aframe) {
+  const currentAframe = inject(AFRAME_KEY, aframe);
   const aFrameStore = useAFrameStore();
-  const componentName = 'video-control';
 
   watch(
-    () => aframe.value.api,
+    () => currentAframe.api.value,
     (newAframe) => {
       handleRegister(newAframe);
     },
@@ -17,12 +17,12 @@ export function useVideoControl(aframeConfig) {
   function handleRegister(newAframe) {
     if (
       newAframe === null ||
-      newAframe.components[componentName] !== undefined
+      newAframe.components[AFRAME_VIDEO_CONTROLS_KEY] !== undefined
     ) {
       return;
     }
 
-    newAframe.registerComponent(componentName, {
+    newAframe.registerComponent(AFRAME_VIDEO_CONTROLS_KEY, {
       schema: {
         autoplay: { type: 'boolean', default: false },
         loop: { type: 'boolean', default: false },
@@ -169,7 +169,7 @@ export function useVideoControl(aframeConfig) {
         }
       },
 
-      onCanplay(e) {
+      onCanplay(_e) {
         if (this.data.autoplay === true) {
           // if (e.composed === false) {
           //   return setTimeout(() => this.onLoadeddata(e), 100);
@@ -275,5 +275,5 @@ export function useVideoControl(aframeConfig) {
     });
   }
 
-  return { handleRegister, aframe };
+  return { handleRegister, aframe: currentAframe };
 }

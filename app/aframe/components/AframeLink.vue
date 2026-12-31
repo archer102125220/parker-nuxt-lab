@@ -1,5 +1,8 @@
 <script setup>
+const aframe = useAframe();
+useAframeLink(aframe);
 const aFrameStore = useAFrameStore();
+
 const props = defineProps({
   src: { type: String, default: null },
   htmlTemplateSeletor: { type: String, default: '' },

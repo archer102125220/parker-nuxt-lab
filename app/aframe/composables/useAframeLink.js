@@ -1,16 +1,24 @@
-import { useAframe } from '@app/aframe/composables/useAframe';
+import { AFRAME_KEY, AFRAME_LINK_KEY } from '@app/aframe/constants';
+
 import { useAFrameStore } from '@app/store/aFrameStore';
 
-export function useAframeLink(aframeConfig) {
-  const aframe = useAframe(aframeConfig);
+export function useAframeLink(aframe) {
+  const currentAframe = inject(AFRAME_KEY, aframe);
   const aFrameStore = useAFrameStore();
   const router = useRouter();
-  const componentName = 'aframe-link';
+  const route = useRoute();
 
   watch(
-    () => aframe.value.api,
+    () => currentAframe.api.value,
     (newAframe) => {
       handleRegister(newAframe);
+    },
+    { deep: true }
+  );
+  watch(
+    () => route,
+    () => {
+      aFrameStore.setAFrameLoading(false);
     },
     { deep: true }
   );
@@ -18,12 +26,12 @@ export function useAframeLink(aframeConfig) {
   function handleRegister(newAframe) {
     if (
       newAframe === null ||
-      newAframe.components[componentName] !== undefined
+      newAframe.components[AFRAME_LINK_KEY] !== undefined
     ) {
       return;
     }
 
-    newAframe.registerComponent(componentName, {
+    newAframe.registerComponent(AFRAME_LINK_KEY, {
       schema: {
         linkPath: { type: 'string', default: '' },
         linkQyery: { type: 'string', default: '{}' }
@@ -50,7 +58,7 @@ export function useAframeLink(aframeConfig) {
       onLinkButtonClick: async function () {
         this.aFrameStore.setAFrameLoading(true);
         const skyDom = document.querySelector(
-          '.' + aframe.value.api.skyAnimationClassName
+          '.' + currentAframe.api.value.skyAnimationClassName
         );
         await skyDom.onFadeout();
         router.push({ path: this.linkPath, query: this.linkQyery });
@@ -58,5 +66,5 @@ export function useAframeLink(aframeConfig) {
     });
   }
 
-  return { handleRegister, aframe };
+  return { handleRegister, aframe: currentAframe };
 }

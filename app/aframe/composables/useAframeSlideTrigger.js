@@ -1,13 +1,13 @@
-import { useAframe } from '@app/aframe/composables/useAframe';
+import { AFRAME_KEY, AFRAME_SLIDE_KEY } from '@app/aframe/constants';
+
 import { useAFrameStore } from '@app/store/aFrameStore';
 
-export function useAframeSlideTrigger(aframeConfig) {
-  const aframe = useAframe(aframeConfig);
+export function useAframeSlideTrigger(aframe) {
+  const currentAframe = inject(AFRAME_KEY, aframe);
   const aFrameStore = useAFrameStore();
-  const componentName = 'aframe-slide-trigger';
 
   watch(
-    () => aframe.value.api,
+    () => currentAframe.api.value,
     (newAframe) => {
       handleRegister(newAframe);
     },
@@ -17,12 +17,12 @@ export function useAframeSlideTrigger(aframeConfig) {
   function handleRegister(newAframe) {
     if (
       newAframe === null ||
-      newAframe.components[componentName] !== undefined
+      newAframe.components[AFRAME_SLIDE_KEY] !== undefined
     ) {
       return;
     }
 
-    newAframe.registerComponent(componentName, {
+    newAframe.registerComponent(AFRAME_SLIDE_KEY, {
       schema: {
         slideImgList: { type: 'string', default: '[]' }
       },
@@ -34,7 +34,7 @@ export function useAframeSlideTrigger(aframeConfig) {
 
         try {
           this.slideImgList = JSON.parse(slideImgList);
-        } catch (error) {
+        } catch (_error) {
           this.slideImgList = [];
         }
         this.onTriggerClick = this.onTriggerClick.bind(this);
@@ -50,5 +50,5 @@ export function useAframeSlideTrigger(aframeConfig) {
     });
   }
 
-  return { handleRegister, aframe };
+  return { handleRegister, aframe: currentAframe };
 }

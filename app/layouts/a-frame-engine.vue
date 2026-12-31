@@ -45,16 +45,15 @@ const cssVariable = computed(() => {
 });
 
 const aframeApi = ref(null);
+function beforeAframeLoad() {
+  aFrameStore.setAFrameLoading(true);
+  // console.log("beforeAframeLoad");
+}
 async function afterAframeLoad(_aframe) {
   aframeApi.value = _aframe;
   // console.log({ _aframe, window });
   await nextTick();
-  aFrameStore.setAframeLoad(true);
-  // aFrameStore.setAFrameLoading(false);
-}
-function beforeAframeLoad() {
-  aFrameStore.setAFrameLoading(true);
-  // console.log("beforeAframeLoad");
+  aFrameStore.setAFrameLoading(false);
 }
 
 const btnBlockDom = ref(null);
@@ -76,8 +75,6 @@ const paramsPlace = computed(() => route.params.place);
 
 // const skyImg = computed(() => `#sky-${aFrameStore.aFramePageSetting?.name}`);
 const skyImg = computed(() => {
-  console.log(aFrameStore.aFramePageSetting);
-  console.log(`#sky-${aFrameStore.aFramePageSetting?.name}`);
   try {
     if (
       document.querySelector(

@@ -1,13 +1,15 @@
 // https://stackoverflow.com/questions/48710938/creating-vertical-camera-rotation-touch-control-for-mobile-using-a-frame
 // https://github.com/aframevr/aframe/blob/master/src/components/look-controls.js
-import { useAframe } from '@app/aframe/composables/useAframe';
+import {
+  AFRAME_KEY,
+  AFRAME_CUSTOM_LOOK_CONTROLS_KEY
+} from '@app/aframe/constants';
 
-export function useCustomLookControls(aframeConfig) {
-  const aframe = useAframe(aframeConfig);
-  const componentName = 'custom-look-controls';
+export function useCustomLookControls(aframe) {
+  const currentAframe = inject(AFRAME_KEY, aframe);
 
   watch(
-    () => aframe.value.api,
+    () => currentAframe.api.value,
     (newAframe) => {
       handleRegister(newAframe);
     },
@@ -17,7 +19,7 @@ export function useCustomLookControls(aframeConfig) {
   function handleRegister(newAframe) {
     if (
       newAframe === null ||
-      newAframe.components[componentName] !== undefined
+      newAframe.components[AFRAME_CUSTOM_LOOK_CONTROLS_KEY] !== undefined
     ) {
       return;
     }
@@ -30,7 +32,7 @@ export function useCustomLookControls(aframeConfig) {
     /**
      * custom-look-controls. Update entity pose, factoring mouse, touch, and WebVR API data.
      */
-    newAframe.registerComponent(componentName, {
+    newAframe.registerComponent(AFRAME_CUSTOM_LOOK_CONTROLS_KEY, {
       dependencies: ['position', 'rotation'],
 
       schema: {
@@ -143,7 +145,7 @@ export function useCustomLookControls(aframeConfig) {
         }
       },
 
-      tick: function (t) {
+      tick: function (_t) {
         const data = this.data;
         if (!data.enabled) {
           return;
@@ -606,5 +608,5 @@ export function useCustomLookControls(aframeConfig) {
     });
   }
 
-  return { handleRegister, aframe };
+  return { handleRegister, aframe: currentAframe };
 }

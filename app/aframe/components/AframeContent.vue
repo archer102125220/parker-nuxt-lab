@@ -1,14 +1,13 @@
 <script>
+import { AFRAME_KEY } from '@app/aframe/constants';
+
 import { useAframe } from '@app/aframe/composables/useAframe';
 import { useCustomLookControls } from '@app/aframe/composables/useCustomLookControls';
-import { useAframeLink } from '@app/aframe/composables/useAframeLink';
-import { useAframeDialogTrigger } from '@app/aframe/composables/useAframeDialogTrigger';
-import { useAframeSlideTrigger } from '@app/aframe/composables/useAframeSlideTrigger';
 import { useAframeSkyAnimation } from '@app/aframe/composables/useAframeSkyAnimation';
-import { useVideoControl } from '@app/aframe/composables/useVideoControl';
-import { useAframeDialogVideo } from '@app/aframe/composables/useAframeDialogVideo';
 </script>
 <script setup>
+const aFrameStore = useAFrameStore();
+
 const props = defineProps({
   class: {
     type: [String, Array],
@@ -26,6 +25,7 @@ const statusClass = computed(() =>
 
 function beforeAframeLoad(...arg) {
   emit('beforeAframeLoad', ...arg);
+  aFrameStore.setAFrameLoading(true);
 }
 
 function getAframe(...arg) {
@@ -40,15 +40,13 @@ function afterAframeLoad(...arg) {
 const aframe = useAframe({
   beforeAframeLoad,
   getAframe,
-  afterAframeLoad
+  afterAframeLoad,
+  autoInit: true
 });
-useCustomLookControls();
-useAframeLink();
-useAframeDialogTrigger();
-useAframeSlideTrigger();
-useAframeSkyAnimation();
-useVideoControl();
-useAframeDialogVideo();
+provide(AFRAME_KEY, aframe);
+
+useCustomLookControls(aframe);
+useAframeSkyAnimation(aframe);
 </script>
 
 <template>

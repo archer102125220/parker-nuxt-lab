@@ -1,5 +1,8 @@
 <script setup>
+const aframe = useAframe();
+useAframeDialogVideo(aframe);
 const aFrameStore = useAFrameStore();
+
 const props = defineProps({
   src: { type: String, default: null },
   htmlTemplateSeletor: { type: String, default: '' },

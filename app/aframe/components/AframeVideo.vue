@@ -1,5 +1,8 @@
 <script setup>
+const aframe = useAframe();
+useVideoControl(aframe);
 const aFrameStore = useAFrameStore();
+
 const props = defineProps({
   videoId: { type: String, default: null },
   videoSrc: { type: String, default: null },

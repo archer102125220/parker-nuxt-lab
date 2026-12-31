@@ -1,20 +1,12 @@
 // https://github.com/aframevr/aframe-inspector
-
-export const AFRAME_KEY = Symbol('__aframe');
+import { AFRAME_KEY } from '@app/aframe/constants';
 
 export function useAframe({
   beforeAframeLoad,
   getAframe,
   afterAframeLoad,
-  isMounted = true
+  autoInit = false
 } = {}) {
-  const aframe = useState(AFRAME_KEY, () => ({ init: null, api: null }));
-  onMounted(async () => {
-    if (isMounted === true) {
-      await aframeInit();
-    }
-    aframe.value.init = aframeInit;
-  });
   async function aframeInit() {
     try {
       if (
@@ -50,7 +42,7 @@ export function useAframe({
         html.classList.add('a-fullscreen');
       }
 
-      aframe.value.api = window.AFRAME;
+      aframe.api.value = window.AFRAME;
 
       await nextTick();
 
@@ -64,29 +56,36 @@ export function useAframe({
     return window?.AFRAME;
   }
 
+  const aframe = inject(AFRAME_KEY, { init: aframeInit, api: ref(null) });
+  onMounted(async () => {
+    if (autoInit === true) {
+      await aframeInit();
+    }
+  });
+
   function handleModule() {
-    // aframe-html-shader所使用的 three.js版本過舊，需做以下處理
-    window.THREE.Math = {
-      nearestPowerOfTwo: window.THREE.MathUtils.floorPowerOfTwo
-    };
-    Object.keys(window.THREE.MathUtils).forEach((key) => {
-      window.THREE.Math[key] = window.THREE.MathUtils[key];
-    });
-    window.THREE._PlaneGeometry = window.THREE.PlaneGeometry;
-    window.THREE.PlaneGeometry = class newPlaneGeometry extends (
-      window.THREE._PlaneGeometry
-    ) {
-      constructor(...arg) {
-        super(...arg);
-        this.metadata = this.metadata || {};
-        this.metadata.parameters = this.parameters || {
-          width: 1,
-          height: 1,
-          widthSegments: 1,
-          heightSegments: 1
-        };
-      }
-    };
+    // // aframe-html-shader所使用的 three.js版本過舊，需做以下處理
+    // window.THREE.Math = {
+    //   nearestPowerOfTwo: window.THREE.MathUtils.floorPowerOfTwo
+    // };
+    // Object.keys(window.THREE.MathUtils).forEach((key) => {
+    //   window.THREE.Math[key] = window.THREE.MathUtils[key];
+    // });
+    // window.THREE._PlaneGeometry = window.THREE.PlaneGeometry;
+    // window.THREE.PlaneGeometry = class newPlaneGeometry extends (
+    //   window.THREE._PlaneGeometry
+    // ) {
+    //   constructor(...arg) {
+    //     super(...arg);
+    //     this.metadata = this.metadata || {};
+    //     this.metadata.parameters = this.parameters || {
+    //       width: 1,
+    //       height: 1,
+    //       widthSegments: 1,
+    //       heightSegments: 1
+    //     };
+    //   }
+    // };
 
     // 修改手機停用重力感應裝置下之操作模式並反轉拖動方向
     const PI_2 = Math.PI / 2;
