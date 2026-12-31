@@ -1,16 +1,19 @@
 // https://github.com/aframevr/aframe-inspector
+
+export const AFRAME_KEY = Symbol('__aframe');
+
 export function useAframe({
   beforeAframeLoad,
   getAframe,
   afterAframeLoad,
   isMounted = true
 } = {}) {
-  const aframe = useState('__aframe', () => ({ init: null, api: null }));
+  const aframe = useState(AFRAME_KEY, () => ({ init: null, api: null }));
   onMounted(async () => {
-    aframe.value.init = aframeInit;
     if (isMounted === true) {
       await aframeInit();
     }
+    aframe.value.init = aframeInit;
   });
   async function aframeInit() {
     try {
